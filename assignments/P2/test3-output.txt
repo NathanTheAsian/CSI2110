@@ -1,0 +1,55 @@
+Stage 0
+Connectivity: opened=0 count=0 components=[]
+  (0,3)=0 (3,0)=0 (1,2)=0 (3,3)=0
+Fastest routes:
+  (0,3): -1
+  (3,0): -1
+  (1,2): -1
+  (3,3): -1
+Critical roads:
+  (0,3): -1
+  (3,0): -1
+  (1,2): -1
+  (3,3): -1
+
+Stage 1
+Connectivity: opened=2 count=2 components=[(0,1),(3,1)]
+  (0,3)=0 (3,0)=0 (1,2)=0 (3,3)=1
+Fastest routes:
+  (0,3): -1
+  (3,0): -1
+  (1,2): -1
+  (3,3): time=0 route=[3]
+Critical roads:
+  (0,3): -1
+  (3,0): -1
+  (1,2): -1
+  (3,3): []
+
+Stage 2
+Connectivity: opened=3 count=2 components=[(0,2),(3,1)]
+  (0,3)=0 (3,0)=0 (1,2)=0 (3,3)=1
+Fastest routes:
+  (0,3): -1
+  (3,0): -1
+  (1,2): -1
+  (3,3): time=0 route=[3]
+Critical roads:
+  (0,3): -1
+  (3,0): -1
+  (1,2): -1
+  (3,3): []
+
+Stage 3
+Connectivity: opened=4 count=1 components=[(0,4)]
+  (0,3)=1 (3,0)=1 (1,2)=1 (3,3)=1
+Fastest routes:
+  (0,3): time=8 route=[0,1,2,3]
+  (3,0): time=8 route=[3,2,1,0]
+  (1,2): time=5 route=[1,2]
+  (3,3): time=0 route=[3]
+Critical roads:
+  (0,3): [(0,1),(1,2),(2,3)]
+  (3,0): [(0,1),(1,2),(2,3)]
+  (1,2): [(1,2)]
+  (3,3): []
