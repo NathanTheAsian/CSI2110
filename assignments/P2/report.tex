@@ -1,0 +1,72 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{nosep,leftmargin=1.3em}
+\begin{document}
+{\LARGE\bfseries Reconnecting the Neighborhood}\par
+{\large CSI2110 --- Programming Assignment 2  (.tex file included)}\par
+Nathan Ng \quad Student number: 300494064 \hfill November 29, 2026
+\vspace{4pt}
+
+\section*{1. Status of Code}
+The constructor and all three required methods are implemented. The program compiles with Java 8 compatibility and passes all nine supplied input files, including every stage~0 report. No known bugs remain within the specified input limits ($N\leq400$, positive road times up to $10^9$).
+
+Two compatibility issues were corrected during verification. \texttt{ListPartition.count()} now counts all clusters, including singletons, and decreases by one after each successful union. The adjacency rows now contain exactly their sorted neighbors, with matching travel-time rows and no extra count field. The provided \texttt{TestGridNetwork.java} was not changed during this verification.
+
+Compile from the submission directory with \texttt{javac *.java}. Run the sample with:\par
+\texttt{java TestGridNetwork < sample.txt}\par
+The supplied \texttt{net/datastructures} sources are included. The additional verification script requires Python~3 and a JDK on PATH; run \texttt{python tests/verify\_submission.py}.
+
+\section*{2. Testing}
+All supplied inputs were checked against independent reference algorithms: breadth-first search for components and reachability, Floyd--Warshall for minimum travel times, and removal of each usable edge followed by breadth-first search for critical roads. Returned routes were also checked for open vertices, valid roads, no repeated vertices, correct endpoints, and the exact minimum total cost. Equal-cost routes may differ in vertex sequence.
+
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+Input & Reports including stage 0 & Result \\
+\midrule
+sample.txt & 3 & Pass; agrees with the assignment example \\
+test1.txt & 3 & Pass \\
+test2.txt & 3 & Pass \\
+test3.txt & 4 & Pass \\
+test4.txt & 4 & Pass \\
+test5.txt & 6 & Pass \\
+test6.txt & 3 & Pass \\
+test7.txt & 3 & Pass \\
+test8.txt & 4 & Pass \\
+\bottomrule
+\end{tabular}
+\end{center}
+The nine required output files contain all 33 reports. In the sample's final stage, the fastest route from 0 to 11 has time 7 and vertices $[0,4,5,1,2,6,10,11]$. Its critical roads are $(6,10)$ and $(10,11)$, while only $(4,8)$ is critical for the pair $(0,8)$.
+
+\newpage
+\textbf{Additional tests.} The \texttt{tests} directory includes four reproducible input fixtures, their independent expected outputs, and actual outputs:
+\begin{itemize}
+\item \texttt{single-vertex}: a $1\times1$ grid, queried before opening, after opening, and after duplicate repairs. Expected: initially unreachable; subsequently one component, time 0, route $[0]$, and no critical roads. Actual: matches.
+\item \texttt{cycle-and-isolates}: a $2\times2$ grid opened first as two isolated vertices, then as a path, and finally as a cycle. Expected: disconnected endpoints initially, two critical roads on the intermediate path, and no critical roads after the cycle forms. Actual: matches, including reverse and identical-endpoint queries.
+\item \texttt{long-chain}: all 400 vertices of a $1\times400$ grid, each edge costing $10^9$. Expected: end-to-end time $399{,}000{,}000{,}000$, 399 critical roads in either direction, and time 0 for an identical-endpoint query. Actual: matches; recursive DFS completes at the maximum vertex count.
+\item \texttt{mixed-stages}: a $4\times5$ grid with fixed-seed weights, shuffled road records, 20 queries, and seven cumulative repair stages with duplicates. Expected outputs come from the independent reference algorithms. Actual: all eight reports match semantically; neighbor ordering and weight associations are exercised by shuffled input.
+\end{itemize}
+An additional Java harness checks every one of the 512 open/blocked configurations of a $3\times3$ grid and all 81 ordered source-target pairs: 41,472 comparisons against edge-removal reachability, plus a 400-vertex chain. Every check passes. Its generated inputs are defined in \texttt{CriticalRoadsCheck.java}; expected and actual summary files are included. Across the supplied and four additional input files, all 50 stage reports pass.
+
+\section*{3. Program}
+\textbf{Network construction.} Each road is inserted in both directions. Insertion keeps neighbor IDs sorted while moving each matching weight with its neighbor. Each row has exactly its vertex's degree, at most four. All vertices initially remain blocked. Construction takes $O(N+E)$ time and space for a grid.
+
+\textbf{Repair stages.} New openings merge with already open neighbors using the partition ADT; repeated repairs are ignored. Scanning open vertices in ascending ID order assigns each component its smallest label and obtains its size from the partition. Queries require both endpoints to be open and in the same cluster. Linked-list union always moves the smaller cluster into the larger, giving $O(N\log N)$ total node-owner updates over all successful unions. Each stage also scans $N$ vertices and its repair/query lists.
+
+\textbf{Fastest routes.} Dijkstra's algorithm inserts each open vertex once into the provided adaptable heap, retains its entry, and uses \texttt{replaceKey} when a shorter distance is found. Distances use \texttt{long}; unreachable infinity is never added to an edge weight. Predecessors reconstruct a minimum route. Time is $O((N+E)\log N)$ and auxiliary space is $O(N)$.
+
+\textbf{Critical roads.} Recursive DFS visits open neighbors in stored order, maintaining parent, discovery, and low values. After a child returns, its low value propagates to its parent; back edges lower low values, excluding the parent edge. DFS finishes before tracing the target's parent chain. A path edge $(u,v)$ is critical exactly when $low[v]>disc[u]$. Returned endpoints are normalized, with no duplicates. Time is $O(N+E)$ and auxiliary space, including recursion, is $O(N)$.
+
+\section*{4. Resources}
+\begin{itemize}
+\item CSI2110 Fall 2026, \emph{Programming Assignment 2: Reconnecting the Neighborhood}, especially Sections 2.1--2.4, the marking/submission requirements, and the sample output.
+\item Assignment starter interfaces, test drivers, input files, and supplied \texttt{net.datastructures} adaptable-priority-queue source files and their comments.
+\end{itemize}
+\end{document}
