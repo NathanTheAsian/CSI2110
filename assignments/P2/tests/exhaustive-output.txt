@@ -1,0 +1,1 @@
+Passed 41472 exhaustive comparisons and 400-vertex chain.

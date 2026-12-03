@@ -72,7 +72,7 @@ public class Test {
 
                 System.out.println("Vertex: " + i);
                 System.out.println("Open: " + network.open[i]);
-                int neighborCount = network.neighbors[i][4];
+                int neighborCount = network.neighbors[i].length;
                 System.out.println("Neighbors: " +
                     Arrays.toString(Arrays.copyOf(network.neighbors[i], neighborCount)));
                 System.out.println("Weights: " +

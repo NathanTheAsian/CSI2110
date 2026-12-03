@@ -9,9 +9,9 @@ public final class GridNetwork {
     public final int vertexCount;
     public final Partition partition;
     public final boolean[] open;
-    // Slots 0..count-1 hold sorted neighbors (blocked or open); slot 4 holds count.
+    // Each row contains only sorted neighbors (blocked or open).
     public final int[][] neighbors;
-    // travelTime[v][i] matches neighbors[v][i]; slot 4 holds the same count.
+    // travelTime[v][i] matches neighbors[v][i].
     public final int[][] travelTime;
 
     /** Result returned by repairStage; component rows are {label,size}. */
@@ -27,7 +27,7 @@ public final class GridNetwork {
         }
     }
 
-    private GridNetwork.Status currentStatus;
+    public GridNetwork.Status currentStatus;
 
     /**
      * Each row of roads is {u,v,time}
@@ -37,10 +37,10 @@ public final class GridNetwork {
         this.n = n;
         this.m = m;
         this.vertexCount = n * m;
-        this.travelTime = new int[n * m][5];
+        this.travelTime = new int[n * m][0];
         this.partition = partition;
         this.open = new boolean[n * m];
-        this.neighbors = new int[n * m][5];
+        this.neighbors = new int[n * m][0];
         this.currentStatus = new Status(0, new int[0][2], new boolean[0]);
 
         // Every road is usable in both directions once its endpoints are open.
@@ -53,13 +53,13 @@ public final class GridNetwork {
     public void printAll() {
         for (int i = 0; i < neighbors.length; i++) {
             System.out.print("Node " + i + ": ");
-            for (int j = 0; j < neighbors[i][4]; j++) {
+            for (int j = 0; j < neighbors[i].length; j++) {
 
                 //travel time from node i to node j 
                 System.out.print("(" + travelTime[i][j] + ",");
                 System.out.print(neighbors[i][j] + ") ");
             }
-            System.out.println("| " + neighbors[i][4]);
+            System.out.println("| " + neighbors[i].length);
 
         }
     }
@@ -110,14 +110,16 @@ public final class GridNetwork {
     }
 
     public void printNeighbors(int Node) {
-        for (int i = 0; i < neighbors[Node][4]; i++) {
+        for (int i = 0; i < neighbors[Node].length; i++) {
             System.out.print(neighbors[Node][i] + " ");
         }
     }
 
     /** Insert a neighbor and its weight together, preserving vertex-ID order. */
     private void addNeighbor(int vertex, int neighbor, int time) {
-        int count = neighbors[vertex][4];
+        int count = neighbors[vertex].length;
+        neighbors[vertex] = Arrays.copyOf(neighbors[vertex], count + 1);
+        travelTime[vertex] = Arrays.copyOf(travelTime[vertex], count + 1);
         int index = count;
 
         // Only occupied slots are examined, so vertex 0 is not an empty marker.
@@ -129,8 +131,6 @@ public final class GridNetwork {
 
         neighbors[vertex][index] = neighbor;
         travelTime[vertex][index] = time;
-        neighbors[vertex][4] = count + 1;
-        travelTime[vertex][4] = count + 1;
     }
 
     /**
@@ -155,7 +155,7 @@ public final class GridNetwork {
             open[vertexID] = true;
             opened++;
 
-            for (int j = 0; j < neighbors[vertexID][4]; j++) {
+            for (int j = 0; j < neighbors[vertexID].length; j++) {
 
                 if (open[neighbors[vertexID][j]]
                         && (partition.find(neighbors[vertexID][j]) != partition.find(vertexID))) { // if these two neighbors open and in different clusters -> union them

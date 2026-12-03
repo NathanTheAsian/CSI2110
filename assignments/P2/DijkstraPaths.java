@@ -54,7 +54,7 @@ public final class DijkstraPaths {
                 break;
             }
 
-            for (int i = 0; i < network.neighbors[u][4]; i++) {
+            for (int i = 0; i < network.neighbors[u].length; i++) {
                 int v = network.neighbors[u][i];
                 if (entries.get(v) == null) {
                     continue; // Skip blocked or already finalized vertices.

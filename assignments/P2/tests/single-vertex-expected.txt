@@ -1,0 +1,23 @@
+Stage 0
+Connectivity: opened=0 count=0 components=[]
+  (0,0)=0
+Fastest routes:
+  (0,0): -1
+Critical roads:
+  (0,0): -1
+
+Stage 1
+Connectivity: opened=1 count=1 components=[(0,1)]
+  (0,0)=1
+Fastest routes:
+  (0,0): time=0 route=[0]
+Critical roads:
+  (0,0): []
+
+Stage 2
+Connectivity: opened=1 count=1 components=[(0,1)]
+  (0,0)=1
+Fastest routes:
+  (0,0): time=0 route=[0]
+Critical roads:
+  (0,0): []

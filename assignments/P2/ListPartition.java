@@ -25,7 +25,7 @@ public final class ListPartition implements Partition {
     }
 
     private final Node[] nodes;
-    private int clusters; // Number of non-singleton clusters
+    private int clusters; // Number of all clusters, including singletons
     private long visits;
 
     public ListPartition(int n) {
@@ -33,7 +33,7 @@ public final class ListPartition implements Partition {
             throw new IllegalArgumentException("Negative partition size");
 
         nodes = new Node[n];
-        clusters = 0;
+        clusters = n;
 
         for (int i = 0; i < n; i++) {
             Node node = new Node();
@@ -67,12 +67,8 @@ public final class ListPartition implements Partition {
 
         if (a == b) return false;
 
-        // Update non-singleton cluster count
-        if (a.size == 1 && b.size == 1) {
-            clusters++;
-        } else if (a.size > 1 && b.size > 1) {
-            clusters--;
-        }
+        // Merging two distinct clusters always reduces the total by one.
+        clusters--;
 
         // Merge smaller cluster into larger cluster
         if (a.size < b.size ||
