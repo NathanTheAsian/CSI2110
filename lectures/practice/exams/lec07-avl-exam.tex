@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 07}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 07 - AVL trees - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 07 - AVL trees}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} Use balance factor BF = height(right) - height(left); an empty subtree has height -1 and a leaf has height 0. Keys are distinct.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Check the AVL invariant}
+{\bfseries\color{ink} Q1. Check the AVL invariant}\hfill\textbf{[4 marks]}\par
+A BST has root 30; its left child 20 has children 10 and 25; its right child 40 has only a right child 50. All unmentioned children are null.
+\par
+\textbf{(a) [2]} Give the height and balance factor of nodes 20, 40, 30.\par
+\textbf{(b) [2]} Is this an AVL tree? State both the search-order and balance requirements.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Identify rotation cases}
+{\bfseries\color{ink} Q2. Identify rotation cases}\hfill\textbf{[6 marks]}\par
+For each independent sequence, start with an empty AVL tree, insert the keys in order, identify the first imbalance as LL, LR, RL, or RR, and give the rotation(s) and final tree. [2 each]
+\par
+(a) 30, 20, 10\par
+(b) 30, 10, 20\par
+(c) 10, 30, 20
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Insertion with nonempty subtrees}
+{\bfseries\color{ink} Q3. Insertion with nonempty subtrees}\hfill\textbf{[8 marks]}\par
+Start with an AVL tree whose root is 50, left child is 30 with children 20 and 40, and right child is leaf 70. Insert 35.
+\par
+\textbf{(a) [2]} Show the BST insertion position and identify z (lowest imbalanced ancestor), y, and x.\par
+\textbf{(b) [4]} Draw the repaired tree, preserving every existing subtree.\par
+\textbf{(c) [2]} Compare the repaired subtree's height with its height before insertion. Explain why further rotations above it are unnecessary for an AVL insertion.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Deletion and upward repair}
+{\bfseries\color{ink} Q4. Deletion and upward repair}\hfill\textbf{[8 marks]}\par
+An AVL tree has these child links:
+\par
+\begin{lstlisting}
+Node   Left   Right
+40     20     60
+20     10     30
+10      5      -
+60     50      -
+\end{lstlisting}
+5, 30, 50 are leaves. Delete 50.
+\par
+\textbf{(a) [3]} Give the new heights of 60 and 40 before repair and identify the first imbalanced node and its rotation case.\par
+\textbf{(b) [3]} Give the repaired tree.\par
+\textbf{(c) [2]} Why can deletion, unlike insertion, require repairs at several ancestors? Give the worst-case update time.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Deletion when the taller child is balanced}
+{\bfseries\color{ink} Q5. Deletion when the taller child is balanced}\hfill\textbf{[8 marks]}\par
+The root is 30, its left child 20 has leaf children 10 and 25, and its right child is leaf 40. Delete 40.
+\par
+\textbf{(a) [2]} Give BF(30) and BF(20) after deletion but before repair.\par
+\textbf{(b) [4]} When choosing x from equal-height children of y, use the outer child aligned with z \(\to\) y. Identify x and draw the single-rotation result, including node 25.\par
+\textbf{(c) [2]} Explain why choosing the rotation by following the deleted key's old search path is unreliable here.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Minimum size for a given height}
+{\bfseries\color{ink} Q6. Minimum size for a given height}\hfill\textbf{[6 marks]}\par
+Let N(h) be the minimum number of stored keys in an AVL tree of height h, with N(-1)=0 and N(0)=1.
+\par
+\textbf{(a) [2]} Derive the recurrence for N(h).\par
+\textbf{(b) [2]} Compute N(1) through N(5).\par
+\textbf{(c) [2]} Explain how the recurrence implies height O(log n).
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Rotation pointer updates}
+{\bfseries\color{ink} Q7. Rotation pointer updates}\hfill\textbf{[6 marks]}\par
+Suppose z has a left child y and y has a right subtree B. A right rotation at z makes y the local root. Ignore external parent links for this question.
+\par
+\textbf{(a) [3]} Give the pointer updates, including where B goes, and the returned local root.\par
+\textbf{(b) [2]} Which of z and y must have its height recomputed first? Explain.\par
+\textbf{(c) [1]} State the time of one rotation when heights are stored.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Compare ordered maps}
+{\bfseries\color{ink} Q8. Compare ordered maps}\hfill\textbf{[4 marks]}\par
+Give worst-case search and insertion costs for (a) a sorted array and (b) an AVL tree, each with n entries. Explain which is preferable when searches and insertions are both frequent. [4]
+\par
+\vspace{0.45in}\vfill
+\end{document}

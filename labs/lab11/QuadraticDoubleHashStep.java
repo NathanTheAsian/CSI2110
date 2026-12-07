@@ -15,7 +15,8 @@
 // ==========================================================================
 public class QuadraticDoubleHashStep implements SteppingFunction{
         public long step(int i, long data, int size){
-        return 1; 
+        long stride = size <= 1 ? 1 : 1 + Math.floorMod(data, (long)size - 1);
+        return ((long)i * i % size) * stride;
     }
     public String getType(){return "Quadratic Double Hashing";}
 }

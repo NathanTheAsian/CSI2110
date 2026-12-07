@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 14}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 14 - Sorting algorithms, part 1 - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 14 - Sorting algorithms, part 1}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} Sort in ascending order. Count only key comparisons when requested, not loop-bound tests. A shift moves an existing element one cell right.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Identify the invariant}
+{\bfseries\color{ink} Q1. Identify the invariant}\hfill\textbf{[4 marks]}\par
+Name the algorithm associated with each invariant/step. [1 each]
+\par
+(a) Insert the next key into a sorted prefix by shifting larger keys.\par
+(b) Select the smallest remaining key and swap it to the start of the unsorted suffix.\par
+(c) Repeated adjacent swaps move the largest remaining key to the right end.\par
+(d) Recursively sort two halves and combine them with a linear merge.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Insertion-sort trace}
+{\bfseries\color{ink} Q2. Insertion-sort trace}\hfill\textbf{[6 marks]}\par
+Run ordinary in-place insertion sort on [8, 3, 6, 2, 5], using a strict comparison to shift only keys greater than the saved key.
+\par
+\textbf{(a) [4]} Show the array after each outer-loop iteration i=1, 2, 3, 4.\par
+\textbf{(b) [2]} Give the number of right shifts during each iteration and their total. Do not count writing the saved key into its final position.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Selection-sort trace and counts}
+{\bfseries\color{ink} Q3. Selection-sort trace and counts}\hfill\textbf{[8 marks]}\par
+Run selection sort on [7, 2, 5, 1, 4]. At outer index i, find the minimum of A[i..n-1] and swap it into A[i].
+\par
+\textbf{(a) [4]} Show the array after i=0, 1, 2, 3.\par
+\textbf{(b) [2]} Count all key comparisons over the whole run.\par
+\textbf{(c) [2]} Count swaps between different indices if self-swaps are skipped. Is the number of comparisons different on already sorted input of the same length?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Bubble sort and early stopping}
+{\bfseries\color{ink} Q4. Bubble sort and early stopping}\hfill\textbf{[8 marks]}\par
+Optimized bubble sort scans left to right, shrinks the active suffix by one after each pass, and stops after a pass with no swaps. Start with [1, 3, 2, 4, 5].
+\par
+\textbf{(a) [4]} Show each executed pass, its comparisons and swaps, and the array afterward.\par
+\textbf{(b) [2]} How many comparisons would the naive fixed-pass version make for n=5?\par
+\textbf{(c) [2]} Give tight best- and worst-case time bounds for the optimized version, with example input patterns.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Merge and mergesort trace}
+{\bfseries\color{ink} Q5. Merge and mergesort trace}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} Merge L=[2, 6, 9] and R=[1, 3, 8, 10]. Show the output order and count comparisons between the current left/right keys; do not count copying leftovers.\par
+\textbf{(b) [4]} Sort [7, 2, 6, 1, 5, 3, 8, 4] by merge sort. Show all sorted length-2 runs, both sorted length-4 runs, and the final length-8 result.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Mergesort analysis}
+{\bfseries\color{ink} Q6. Mergesort analysis}\hfill\textbf{[6 marks]}\par
+Assume n is a power of two and use standard array merge sort that always performs the merge, with one reusable auxiliary array.
+\par
+\textbf{(a) [2]} Write a recurrence for its running time.\par
+\textbf{(b) [2]} Explain the total work per recursion level and number of levels, and give a tight bound.\par
+\textbf{(c) [2]} Give peak auxiliary storage, distinguishing the merge buffer from the recursion stack. Is this standard implementation in place?
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Repair insertion sort}
+{\bfseries\color{ink} Q7. Repair insertion sort}\hfill\textbf{[6 marks]}\par
+Java evaluates the left operand of \&\& first. This loop can access an invalid array index:
+\par
+\begin{lstlisting}
+temp = A[i];
+j = i-1;
+while (temp < A[j] && j >= 0) {
+    A[j+1] = A[j];
+    j--;
+}
+A[j+1] = temp;
+\end{lstlisting}
+\textbf{(a) [2]} Give a two-element input that triggers the problem and explain when it occurs.\par
+\textbf{(b) [2]} Correct the guard.\par
+\textbf{(c) [2]} Why does shifting only strictly larger keys preserve the relative order of equal keys?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Choose a sorting method}
+{\bfseries\color{ink} Q8. Choose a sorting method}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Choose between insertion sort and selection sort for a small, nearly sorted array; justify in terms of comparisons/shifts.\par
+\textbf{(b) [2]} Choose among insertion, selection, bubble, and merge sort when a worst-case O(n log n) time guarantee is required and linear extra storage is available.
+\par
+\vspace{0.45in}\vfill
+\end{document}

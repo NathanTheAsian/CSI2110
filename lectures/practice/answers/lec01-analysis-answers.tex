@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 01 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 01 - Analysis of algorithms - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 01 - Analysis of algorithms}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 60 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec01-analysis of algorithms.pdf}}. References below use one-based PDF page numbers.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Meaning of asymptotic bounds}
+{\bfseries\color{ink} Q1. Meaning of asymptotic bounds}\hfill\textbf{[4 marks]}\par
+(a) True: for n \(\ge\) 1, n \(\le\) \(n^{2}\), so the larger upper bound also holds.\par
+(b) False: \(\Omega\) is a lower bound on a function; that function may describe best, average, or worst case.\par
+(c) False: constants, lower-order terms, and machine details can differ.\par
+(d) True under the lecture's RAM assumptions. [1 per correct verdict and explanation]
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 17-18, 33-54, 62-68.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Order functions by growth}
+{\bfseries\color{ink} Q2. Order functions by growth}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} 1 \textless{} \{log(n), log(\(n^{3}\))\} \textless{} n \textless{} n*log(n) \textless{} \(n^{2}\) \textless{} \(2^{n}\) \textless{} n!. The logarithms differ by a constant factor of 3. Award 3 for ordering and 1 for grouping.
+\par
+\textbf{(b) [2]} It belongs to all three. The cubic term supplies a lower bound, and log(n) \(\le\) n for n \(\ge\) 1 supplies a cubic upper bound: \(5n^{3}\) \(\le\) f(n) \(\le\) \(6n^{3}\).
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 50-53, 62-68.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Count comparisons and assignments}
+{\bfseries\color{ink} Q3. Count comparisons and assignments}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} Five comparisons. Three assignments: initialize to 4, then update to 7 and 9.
+\par
+\textbf{(b) [3]} Best: 1 assignment when the first value is largest, e.g. descending order. Worst: n assignments in increasing order. Both make n-1 key comparisons.
+\par
+\textbf{(c) [2]} Both are \(\Theta\)(n). Every input requires the full scan and each iteration does constant work. This count deliberately excludes loop-control operations.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 15-31, 56-57.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Prove bounds from the definitions}
+{\bfseries\color{ink} Q4. Prove bounds from the definitions}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [5]} For n \(\ge\) 1, \(3n^{2}\) \(\le\) \(3n^{2}\) + 7n + 5 \(\le\) \(3n^{2}\) + \(7n^{2}\) + \(5n^{2}\) = \(15n^{2}\). Thus c0=3, c1=15, n0=1 work. Award 2 per inequality and 1 for constants/domain.
+\par
+\textbf{(b) [3]} Suppose \(n^{2}\) \(\le\) c*n for every n \(\ge\) n0. Choose an integer n \textgreater{} max(c, n0). Dividing by n \textgreater{} 0 would give n \(\le\) c, a contradiction. No such constants exist.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 36-49, 62-65.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Nested loops}
+{\bfseries\color{ink} Q5. Nested loops}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} Sum from i=1 to n of i = n(n+1)/2 calls; \(\Theta\)(\(n^{2}\)) time. Award 2 for the sum/count and 2 for the justified bound.
+\par
+\textbf{(b) [4]} i takes 1, 2, 4, ..., \(2^{k}\): k+1 outer iterations. Calls = n(k+1) = n(log(n)+1). Time is \(\Theta\)(n log(n)) as n grows. The inner loop runs n times each iteration, not i times.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 58-60, 79.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Improve prefix averages}
+{\bfseries\color{ink} Q6. Improve prefix averages}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} A = [6, 4, 6, 5].
+\par
+\textbf{(b) [3]}
+\par
+\begin{lstlisting}
+sum = 0
+for i = 0 to n-1:
+    sum = sum + X[i]
+    A[i] = sum / (i+1)   // real division
+return A
+\end{lstlisting}
+One pass, constant work per element: \(\Theta\)(n).
+\par
+\textbf{(c) [1]} O(1) auxiliary space excluding A; \(\Theta\)(n) output space.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 70-76.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: A geometric amount of repeated work}
+{\bfseries\color{ink} Q7. A geometric amount of repeated work}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} 1+2+4+...+\(2^{k}\) = \(2^{k+1}\)-1 = 2n-1 additions.
+\par
+\textbf{(b) [2]} \(\Theta\)(n). O(n log(n)) is valid, but charges every prefix as though it had length n; most prefixes are much shorter.
+\par
+\textbf{(c) [1]} k+1 = log(n)+1 averages, so \(\Theta\)(log(n)) output space.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 77-91.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Predict scaling}
+{\bfseries\color{ink} Q8. Predict scaling}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} \(2048^{2}\) / \(1024^{2}\) = 4.
+\par
+\textbf{(b) [2]} (2048*11)/(1024*10) = 22/10 = 2.2, since the logs are base 2. These are operation-count predictions, not guarantees about elapsed seconds.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 33-35, 50-53.}\par
+\end{minipage}\par\medskip
+\end{document}

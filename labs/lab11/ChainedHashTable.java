@@ -22,6 +22,7 @@ public class ChainedHashTable<K,V> implements HashTable<K,V> {
     private ArrayList<LinkedList<Entry<K,V>>> table;
     public ChainedHashTable(int s, HashFunction<K> h){
         elements = collisions =0;
+        if (s <= 0) throw new IllegalArgumentException("Table size must be positive");
         size = s;
         table = new ArrayList<>(size);
         for(int i=0; i<size;i++){
@@ -37,6 +38,13 @@ public class ChainedHashTable<K,V> implements HashTable<K,V> {
      * @return 
      */
     public V get(K key){
+        int hash = (int)Math.floorMod(func.Hash(key), (long)size);
+        LinkedList<Entry<K,V>> list = table.get(hash);
+        if (list != null) {
+            for (Entry<K,V> entry : list) {
+                if (entry.key.equals(key)) return entry.value;
+            }
+        }
         return null;
     }
     
@@ -46,13 +54,15 @@ public class ChainedHashTable<K,V> implements HashTable<K,V> {
      * @return 
      */
     public void remove(K key){
-        int hash = (int)(func.Hash(key)%size);
+        int hash = (int)Math.floorMod(func.Hash(key), (long)size);
         LinkedList<Entry<K,V>> list = table.get(hash);
         if(list == null) return ;
         for(int i =0 ; i< list.size(); i++){
             Entry<K,V> e = list.get(i);
             if(e.key.equals(key)){
                 list.remove(i);
+                elements--;
+                return;
             }
         }
         return ;
@@ -64,7 +74,7 @@ public class ChainedHashTable<K,V> implements HashTable<K,V> {
      * @return 
      */
     public boolean contains(K key){
-        int hash = (int)(func.Hash(key)%size);
+        int hash = (int)Math.floorMod(func.Hash(key), (long)size);
         LinkedList<Entry<K,V>> list = table.get(hash);
         if(list == null) return false;
         for(Entry<K,V> e: list){
@@ -83,7 +93,23 @@ public class ChainedHashTable<K,V> implements HashTable<K,V> {
      * @return 
      */
     public boolean put(K key, V value){
-        return false;        
+        Objects.requireNonNull(key, "Null keys are not supported");
+        int hash = (int)Math.floorMod(func.Hash(key), (long)size);
+        LinkedList<Entry<K,V>> list = table.get(hash);
+        if (list == null) {
+            list = new LinkedList<>();
+            table.set(hash, list);
+        }
+        for (Entry<K,V> entry : list) {
+            if (entry.key.equals(key)) {
+                entry.value = value;
+                return true;
+            }
+        }
+        if (!list.isEmpty()) collisions++;
+        list.add(new Entry<K,V>(key, value));
+        elements++;
+        return true;
     }
     
     public String extraInfo(){return "Total Collisions: "+collisions;}

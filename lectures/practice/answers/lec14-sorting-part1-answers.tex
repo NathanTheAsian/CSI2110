@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 14 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 14 - Sorting algorithms, part 1 - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 14 - Sorting algorithms, part 1}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec14-sorting algorithms - part 1.pdf}}. References below use one-based PDF page numbers.}\par
+{\small\textbf{Conventions.} Sort in ascending order. Count only key comparisons when requested, not loop-bound tests. A shift moves an existing element one cell right.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Identify the invariant}
+{\bfseries\color{ink} Q1. Identify the invariant}\hfill\textbf{[4 marks]}\par
+(a) Insertion sort. (b) Selection sort. (c) Bubble sort. (d) Merge sort. [1 each]
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 5-35.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Insertion-sort trace}
+{\bfseries\color{ink} Q2. Insertion-sort trace}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]}
+\par
+\begin{lstlisting}
+i=1: [3,8,6,2,5]
+i=2: [3,6,8,2,5]
+i=3: [2,3,6,8,5]
+i=4: [2,3,5,6,8]
+\end{lstlisting}
+\textbf{(b) [2]} Shift counts 1, 1, 3, 2; total 7. The saved key's final write is excluded.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 5-11.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Selection-sort trace and counts}
+{\bfseries\color{ink} Q3. Selection-sort trace and counts}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} [1, 2, 5, 7, 4]; [1, 2, 5, 7, 4]; [1, 2, 4, 7, 5]; [1, 2, 4, 5, 7].\par
+\textbf{(b) [2]} 4+3+2+1=10 comparisons.\par
+\textbf{(c) [2]} Three actual swaps, at i=0, 2, 3. Comparisons remain 10 for any initial order because each remaining suffix must be scanned completely.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 13-18.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Bubble sort and early stopping}
+{\bfseries\color{ink} Q4. Bubble sort and early stopping}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} Pass 1 compares four adjacent pairs, swaps only 3 and 2, and leaves [1, 2, 3, 4, 5]. Pass 2 compares the first three pairs, makes no swaps, and stops. Total comparisons=7, swaps=1.\par
+\textbf{(b) [2]} 4+3+2+1=10, regardless of order.\par
+\textbf{(c) [2]} Best \(\Theta\)(n) on sorted input (one no-swap pass). Worst \(\Theta\)(\(n^{2}\)) on reverse-distinct input, requiring quadratic adjacent work.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 20-31.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Merge and mergesort trace}
+{\bfseries\color{ink} Q5. Merge and mergesort trace}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} Comparisons: 2 vs 1; 2 vs 3; 6 vs 3; 6 vs 8; 9 vs 8; 9 vs 10. Six comparisons; output [1, 2, 3, 6, 8, 9, 10], with 10 copied after L is exhausted.\par
+\textbf{(b) [4]} Length 2: [2, 7], [1, 6], [3, 5], [4, 8]. Length 4: [1, 2, 6, 7], [3, 4, 5, 8]. Final [1, 2, 3, 4, 5, 6, 7, 8]. Award 2 for the first level, 1 for the second, 1 for final.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 34-55.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Mergesort analysis}
+{\bfseries\color{ink} Q6. Mergesort analysis}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} T(n)=2T(n/2)+\(\Theta\)(n), with T(1)=\(\Theta\)(1).\par
+\textbf{(b) [2]} Each of \(\Theta\)(log n) merge levels processes \(\Theta\)(n) entries across all its subproblems. Total \(\Theta\)(n log n), even on sorted input for the specified implementation.\par
+\textbf{(c) [2]} Buffer \(\Theta\)(n), recursion stack O(log n), so peak auxiliary space \(\Theta\)(n). It is not in place. A reusable buffer avoids allocating a fresh full buffer at every recursion level.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 34-35, 43-55, 98.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Repair insertion sort}
+{\bfseries\color{ink} Q7. Repair insertion sort}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} [2, 1] at i=1: shift 2 right, decrement j to -1, then the next test tries to read A[-1] before checking j\(\ge\)0.\par
+\textbf{(b) [2]} while (j \(\ge\) 0 \&\& temp \textless{} A[j]) checks the bound first and short-circuits safely.\par
+\textbf{(c) [2]} The saved key is placed after equal keys already in the prefix; it never crosses them. Thus earlier equal-key records remain earlier.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 10-11.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Choose a sorting method}
+{\bfseries\color{ink} Q8. Choose a sorting method}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Insertion sort benefits from a nearly sorted prefix and few shifts; it can approach linear work. Selection sort still scans every remaining suffix and makes \(\Theta\)(\(n^{2}\)) comparisons.\par
+\textbf{(b) [2]} Merge sort gives the required O(n log n) worst-case bound. The other three have quadratic worst cases. Its linear merge storage is allowed here.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 11, 18, 29-31, 55.}\par
+\end{minipage}\par\medskip
+\end{document}

@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 03 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 03 - Lists - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 03 - Lists}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 60 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec03-list.pdf}}. References below use one-based PDF page numbers.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Indices are not positions}
+{\bfseries\color{ink} Q1. Indices are not positions}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} get: 0 \(\le\) i \textless{} n. add: 0 \(\le\) i \(\le\) n, since insertion at n appends a new element.\par
+\textbf{(b) [2]} B's index changes from 1 to 2; p still refers to the same position holding B. Positions survive neighbouring insertions.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 6-7, 17-19.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Count resizing copies}
+{\bfseries\color{ink} Q2. Count resizing copies}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} Resizes at appends 3, 5, 9; capacities become 4, 8, 16. Copy counts are 2, 4, 8, totalling 14.\par
+\textbf{(b) [3]} Resizes at appends 3, 5, 7, 9; capacities become 4, 6, 8, 10. Copies = 2+4+6+8 = 20. For each part award 1 each for triggers, capacities, and copy total.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 13-15.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Amortized versus worst case}
+{\bfseries\color{ink} Q3. Amortized versus worst case}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} The copied capacities are 1, 2, 4, ..., \(2^{k}\) with \(2^{k}\) \textless{} m. Their sum is \(2^{k+1}\)-1 \textless{} 2m. Adding m new-element writes and constant work per append gives O(m) total; divide by m to obtain O(1) amortized. Include both copies and ordinary append work.\par
+\textbf{(b) [2]} O(n), when a full array must copy n elements. Amortized time averages the total cost of an entire operation sequence; it is not a per-operation worst-case guarantee.\par
+\textbf{(c) [2]} The copied capacities form an arithmetic progression with \(\Theta\)(m) terms of average size \(\Theta\)(m): \(\Theta\)(\(m^{2}\)) total, \(\Theta\)(m) amortized.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 13-15.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Positional-list trace}
+{\bfseries\color{ink} Q4. Positional-list trace}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} [A, X, B, C]; [A, X, B, Y, C]; [A, B, Y, C]; [A, Z, Y, C].\par
+\textbf{(b) [2]} u=X; v=B.\par
+\textbf{(c) [2]} p remains valid at index 1, now holding Z; r remains valid at index 2, holding Y. q is invalid after removal and must not be reused as a live position.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 17-23.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Sequence implementations}
+{\bfseries\color{ink} Q5. Sequence implementations}\hfill\textbf{[8 marks]}\par
+1. [2] Array O(1), linked O(n): indexing versus locating the indexed node by traversal.\par
+2. [2] Array O(1), linked O(n): stored index versus counting nodes to p.\par
+3. [2] Array O(n), linked O(1): array shifts and index updates versus local relinking.\par
+4. [2] Both O(1): the position provides direct access to the element in either representation. No structural update occurs.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 25, 28-35.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Move-to-front encoding}
+{\bfseries\color{ink} Q6. Move-to-front encoding}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [5]}
+\par
+\begin{lstlisting}
+4 -> 3 : [4,1,2,3,5]
+2 -> 2 : [2,4,1,3,5]
+4 -> 1 : [4,2,1,3,5]
+4 -> 0 : [4,2,1,3,5]
+1 -> 2 : [1,4,2,3,5]
+\end{lstlisting}
+\textbf{(b) [1]} Its current index is 0 and the logical order is unchanged. A special case can skip the remove/reinsert, though a generic implementation need not do so.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 26-27.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: A position cache is not a rank cache}
+{\bfseries\color{ink} Q7. A position cache is not a rank cache}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} Set loc[x] to the new position returned by addFirst(x). The removed position is invalid.\par
+\textbf{(b) [2]} indexOf(p) requires a traversal to find the current rank. Knowing p gives its node, not its index.\par
+\textbf{(c) [2]} Removing/reinserting may shift \(\Theta\)(m) positions and update their indices. A request is O(m) worst case, and n requests take O(nm) worst case. Cached positions do not remove rank-maintenance costs.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 27-36.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Avoid repeated indexing}
+{\bfseries\color{ink} Q8. Avoid repeated indexing}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} \(\Theta\)(\(n^{2}\)): the visits accumulate like 1+2+...+n if searches start at the head. Even searching from the nearer end still gives a quadratic total.\par
+\textbf{(b) [2]}
+\par
+\begin{lstlisting}
+total = 0
+p = L.first()
+while p != null:
+    total = total + p.element()
+    p = L.after(p)
+\end{lstlisting}
+Each position is visited once, so \(\Theta\)(n) time and O(1) auxiliary space.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 19, 34-35.}\par
+\end{minipage}\par\medskip
+\end{document}

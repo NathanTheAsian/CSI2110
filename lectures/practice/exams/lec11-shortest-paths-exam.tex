@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 11}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 11 - Shortest paths - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 11 - Shortest paths}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} Use Dijkstra with strict-improvement relaxation and stored parent pointers. Break equal tentative-distance ties alphabetically. \(\infty\) means unreachable so far.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: What shortest means}
+{\bfseries\color{ink} Q1. What shortest means}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Distinguish minimum number of edges from minimum total path weight. When does BFS solve both problems?\par
+\textbf{(b) [2]} State the key edge-weight assumption for Dijkstra. Does the assumption permit zero-weight edges?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Relaxation and parents}
+{\bfseries\color{ink} Q2. Relaxation and parents}\hfill\textbf{[6 marks]}\par
+A settled vertex u has D(u)=6. Its outgoing edges are u\(\to\)v of weight 3 and u\(\to\)w of weight 5. Both v and w remain in the priority queue, with D(v)=10 and D(w)=8.
+\par
+\textbf{(a) [3]} Give the new labels and identify which parent changes.\par
+\textbf{(b) [2]} Give the priority-queue update needed for any improvement.\par
+\textbf{(c) [1]} Under strict-improvement relaxation, what happens to a parent if a newly found path has exactly the same weight as the current label?
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Full Dijkstra trace}
+{\bfseries\color{ink} Q3. Full Dijkstra trace}\hfill\textbf{[8 marks]}\par
+Directed edges (source, destination, weight): (S, A, 4), (S, B, 1), (B, A, 2), (B, C, 5), (A, C, 1), (A, D, 7), (C, D, 3), (C, E, 6), (D, E, 1). Vertices are S, A, B, C, D, E.
+\par
+Run Dijkstra from S.\par
+\textbf{(a) [6]} After each vertex is removed from the queue and its outgoing edges are relaxed, give all labels in order (S, A, B, C, D, E). Include the removal order.\par
+\textbf{(b) [2]} Give the final parent of each non-source vertex.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Recover paths and handle unreachable vertices}
+{\bfseries\color{ink} Q4. Recover paths and handle unreachable vertices}\hfill\textbf{[8 marks]}\par
+Directed edges (source, destination, weight): (S, A, 4), (S, B, 1), (B, A, 2), (B, C, 5), (A, C, 1), (A, D, 7), (C, D, 3), (C, E, 6), (D, E, 1). Vertices are S, A, B, C, D, E.
+\par
+\textbf{(a) [3]} Reconstruct a shortest S-to-E path and verify its cost by summing edges.\par
+\textbf{(b) [3]} Add an isolated vertex F. Give D(F), parent(F), and a safe path-reconstruction rule for a destination with an infinite distance.\par
+\textbf{(c) [2]} Explain why using incoming edges as if they were outgoing would change the problem on a directed graph.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Why extracting the minimum is safe}
+{\bfseries\color{ink} Q5. Why extracting the minimum is safe}\hfill\textbf{[8 marks]}\par
+Let \(\delta\)(s, v) be the true shortest distance. All edge weights are nonnegative. Assume settled vertices have correct distances, and let v be the next vertex with minimum tentative distance.
+\par
+\textbf{(a) [3]} On a shortest s-to-v path, let b be the first unsettled vertex and a its predecessor. Explain why relaxing a ensures D(b)=\(\delta\)(s, b).\par
+\textbf{(b) [3]} Use minimum selection and nonnegative weights to derive D(v)=\(\delta\)(s, v). Your argument must also allow zero-weight edges and tied labels.\par
+\textbf{(c) [2]} Why is it too strong to claim that every vertex before v on every shortest path must already be settled?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: A negative-edge counterexample}
+{\bfseries\color{ink} Q6. A negative-edge counterexample}\hfill\textbf{[6 marks]}\par
+Consider directed edges S\(\to\)A=2, S\(\to\)B=5, B\(\to\)A=-4. There is no negative cycle.
+\par
+\textbf{(a) [3]} Run the standard Dijkstra version that never changes a settled vertex. Give its reported distance to A and the true distance.\par
+\textbf{(b) [2]} Identify the step in Dijkstra's correctness reasoning that fails.\par
+\textbf{(c) [1]} Does Dijkstra fail on every graph containing a negative edge, or does the example establish a different conclusion?
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Representation and queue costs}
+{\bfseries\color{ink} Q7. Representation and queue costs}\hfill\textbf{[6 marks]}\par
+For n vertices and m edges, derive or explain these bounds:
+\par
+\textbf{(a) [3]} Adjacency lists plus a binary heap with efficient decreaseKey.\par
+\textbf{(b) [2]} Adjacency lists plus an unsorted array/sequence of unsettled vertices, with direct label updates.\par
+\textbf{(c) [1]} Which of these two choices gives the better asymptotic bound for a dense simple graph with m=\(\Theta\)(\(n^{2}\))?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: A priority-queue implementation bug}
+{\bfseries\color{ink} Q8. A priority-queue implementation bug}\hfill\textbf{[4 marks]}\par
+A programmer improves D(v) in a separate distance array but does not update the key stored in the heap entry for v.
+\par
+\textbf{(a) [2]} Explain how this breaks Dijkstra's selection rule.\par
+\textbf{(b) [2]} Give a repair using the lecture's locator/entry-reference approach and state why changing a key alone is not enough for a binary heap.
+\par
+\vspace{0.45in}\vfill
+\end{document}

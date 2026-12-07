@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 08 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 08 - (2,4) trees - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 08 - (2,4) trees}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec08-(2,4) trees.pdf}}. References below use one-based PDF page numbers.}\par
+{\small\textbf{Conventions.} Use bottom-up repair. Split a four-key node by promoting its third key. External placeholders contain no entries; height counts edges to those placeholders. Omit placeholders in drawings unless asked.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Node size and search ranges}
+{\bfseries\color{ink} Q1. Node size and search ranges}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Three keys and four children. All external placeholders must be at the same depth.\par
+\textbf{(b) [2]} Left: keys \textless{}20; middle: 20\textless{}key\textless{}45; right: keys \textgreater{}45. Search(37) takes the middle child. Equality to a stored key terminates the search at the current node.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 6-12.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Search and inorder traversal}
+{\bfseries\color{ink} Q2. Search and inorder traversal}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} Both visit [20, 40], then [25, 30]. Search 30 succeeds there. Search 35 continues to that node's rightmost external child and fails.\par
+\textbf{(b) [2]} 5, 10, 20, 25, 30, 40, 50, 60.\par
+\textbf{(c) [2]} At most three keys are inspected in a node. The balanced depth and branching of 2..4 give logarithmic height, so there are O(log n) visited levels.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 7-12.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: An insertion that splits the root}
+{\bfseries\color{ink} Q3. An insertion that splits the root}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} Rightmost child overflows to [65, 70, 75, 80]. Promote 75, leaving [65, 70] and [80]. Parent becomes [20, 40, 60, 75].\par
+\textbf{(b) [3]} Split that root by promoting 60. New root [60]; left child [20, 40] has children [5, 10], [25, 30], [45, 50]; right child [75] has children [65, 70], [80].\par
+\textbf{(c) [2]} Height increases from 2 to 3. All external placeholders move to the same new depth; no search-range order is lost.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 13-16.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Deletion by transfer}
+{\bfseries\color{ink} Q4. Deletion by transfer}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [2]} The left child becomes an empty node. Its immediate right sibling [25, 30] can donate.\par
+\textbf{(b) [4]} Move parent separator 20 down to the empty node; move sibling's smallest key 25 up. Root becomes [25, 40], with children [20], [30], [50]. Transfer the corresponding boundary child pointer as well (an external placeholder here).\par
+\textbf{(c) [2]} The left child of separator 20 must contain only keys \textless{}20. Placing 25 there would violate that range. Transfer rotates through the parent to preserve order.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 17-20.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Deletion by fusion and root contraction}
+{\bfseries\color{ink} Q5. Deletion by fusion and root contraction}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} Left child becomes empty. Sibling [50] cannot donate, since it has only one key. Fuse the empty node, separator 30, and [50] into [30, 50]. The old root has no keys and one child, so remove it and make that child the root.\par
+\textbf{(b) [2]} Root [30, 50] with three external children. Height drops from 2 to 1.\par
+\textbf{(c) [2]} Fusion removes a separator from the parent, possibly making the parent empty. Transfer replaces a parent key without reducing the parent's key count, and leaves both child nodes with valid sizes.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 19-23.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Delete an internal entry}
+{\bfseries\color{ink} Q6. Delete an internal entry}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} Successor is 25, the smallest key in the middle child. Replace root key 20 by 25 and remove 25 from [25, 30]. Final root [25, 40], children [5, 10], [30], [50, 60].\par
+\textbf{(b) [2]} No repair. The affected child still has one key (two external children), so it satisfies the minimum size. External depths are unchanged.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 17-19.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Height bounds}
+{\bfseries\color{ink} Q7. Height bounds}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} Minimum \(2^{3}\)-1=7; maximum \(4^{3}\)-1=63.\par
+\textbf{(b) [2]} Minimum: one key per internal node and two children, giving sum(i=0..h-1) \(2^{i}\) = \(2^{h}\)-1. Maximum: three keys per internal node and four children, giving 3*sum(i=0..h-1)\(4^{i}\) = \(4^{h}\)-1.\par
+\textbf{(c) [2]} log base 4 of (n+1) \(\le\) h \(\le\) log base 2 of (n+1). Thus h=\(\Theta\)(log(n+1)), or \(\Theta\)(log n) for growing nonempty trees.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 10-11.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Update complexity}
+{\bfseries\color{ink} Q8. Update complexity}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} O(log n) nodes along the rootward path can split. Each node has at most four temporary keys and five children, so moving its entries and pointers takes O(1).\par
+\textbf{(b) [2]} All three operations take O(log n) worst-case time. Search and possibly repeated splits/fusions traverse logarithmically many levels; local constant-time work does not imply a constant-time whole operation.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 12, 16, 22.}\par
+\end{minipage}\par\medskip
+\end{document}

@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 12}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 12 - Minimum spanning trees - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 12 - Minimum spanning trees}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 70 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} For equal weights, order edges by their alphabetized endpoint pair. Prim starts at A and breaks equal vertex-key ties alphabetically. Weights may be negative unless a question says otherwise.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: What an MST optimizes}
+{\bfseries\color{ink} Q1. What an MST optimizes}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Define a minimum spanning tree and state how many edges it has on n vertices.\par
+\textbf{(b) [2]} Does an MST necessarily give shortest paths from a chosen source? Use triangle AB=2, AC=3, BC=2 to justify your answer from source A.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Prim key updates}
+{\bfseries\color{ink} Q2. Prim key updates}\hfill\textbf{[6 marks]}\par
+Prim has already selected S=\{A, B\}. An unselected vertex C currently has key 7 and parent A. A newly selected vertex B has edge B-C of weight 3 and shortest-path distance 12 from A in the original graph.
+\par
+\textbf{(a) [2]} What should Prim set for C's key and parent?\par
+\textbf{(b) [2]} What candidate would Dijkstra use from B instead?\par
+\textbf{(c) [2]} Define exactly what Prim's key for an unselected vertex represents.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Run Prim}
+{\bfseries\color{ink} Q3. Run Prim}\hfill\textbf{[8 marks]}\par
+Use the connected undirected graph with vertices A, B, C, D, E, F and weighted edges AB=4, AC=2, BC=1, BD=5, CD=8, CE=10, DE=2, DF=6, EF=3.
+\par
+Run Prim from A.\par
+\textbf{(a) [5]} List vertices in extraction order and, for each non-root vertex, its chosen parent edge and key at extraction.\par
+\textbf{(b) [2]} Give the MST's total weight.\par
+\textbf{(c) [1]} Immediately after C is processed, what are the tentative keys of B, D, E, F?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Run Kruskal}
+{\bfseries\color{ink} Q4. Run Kruskal}\hfill\textbf{[8 marks]}\par
+Use the connected undirected graph with vertices A, B, C, D, E, F and weighted edges AB=4, AC=2, BC=1, BD=5, CD=8, CE=10, DE=2, DF=6, EF=3.
+\par
+\textbf{(a) [5]} Process edges in increasing weight order, breaking ties by endpoint pair. For each considered edge until the tree is complete, give accept/reject and the connected clusters after acceptance.\par
+\textbf{(b) [2]} Identify the first rejected edge and explain why it would make a cycle.\par
+\textbf{(c) [1]} Give the final weight and compare with Prim.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Cut and cycle properties}
+{\bfseries\color{ink} Q5. Cut and cycle properties}\hfill\textbf{[8 marks]}\par
+Use the connected undirected graph with vertices A, B, C, D, E, F and weighted edges AB=4, AC=2, BC=1, BD=5, CD=8, CE=10, DE=2, DF=6, EF=3.
+\par
+\textbf{(a) [3]} For cut \{A, B, C\} | \{D, E, F\}, list crossing edges and identify a safe minimum edge.\par
+\textbf{(b) [3]} Use a cycle to show that CE cannot occur in any MST of this graph.\par
+\textbf{(c) [2]} If a cut has several equal minimum-weight edges, must each be present in every MST? Give a counterexample.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Exchange proof}
+{\bfseries\color{ink} Q6. Exchange proof}\hfill\textbf{[6 marks]}\par
+Let e be a minimum-weight edge across a cut of a connected weighted graph. Prove that some MST contains e.
+\par
+Your proof should start with an MST T that does not contain e, add e, identify a suitable edge f to remove, and compare weights. Explain why f must cross the same cut. [6]
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Partitions and Kruskal complexity}
+{\bfseries\color{ink} Q7. Partitions and Kruskal complexity}\hfill\textbf{[6 marks]}\par
+Use the lecture's partition implementation: each cluster is a linked sequence, every vertex points to its cluster, and union moves the smaller cluster into the larger.
+\par
+\textbf{(a) [2]} Give find and union costs for cluster sizes a and b.\par
+\textbf{(b) [2]} Explain why each vertex's cluster reference changes at most O(log n) times.\par
+\textbf{(c) [2]} Combine all unions with sorting or heap-processing m edges to give Kruskal's overall bound.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Negative weights and disconnection}
+{\bfseries\color{ink} Q8. Negative weights and disconnection}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Do negative edge weights invalidate Prim or Kruskal? Explain by referring to what their correctness arguments compare.\par
+\textbf{(b) [2]} What should Kruskal return on a graph with c connected components, and how many edges will that result contain?
+\par
+\vspace{0.45in}\vfill
+\end{document}

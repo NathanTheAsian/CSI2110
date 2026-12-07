@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 01}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 01 - Analysis of algorithms - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 01 - Analysis of algorithms}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 60 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Meaning of asymptotic bounds}
+{\bfseries\color{ink} Q1. Meaning of asymptotic bounds}\hfill\textbf{[4 marks]}\par
+Mark each statement true or false and give a one-sentence reason. [1 each]
+\par
+(a) If T(n) is O(n), then T(n) is also O(\(n^{2}\)).\par
+(b) Saying T(n) is \(\Omega\)(n) means T(n) is a best-case running time.\par
+(c) Two algorithms in \(\Theta\)(\(n^{2}\)) must take the same number of seconds.\par
+(d) In the RAM model, reading one array cell is a constant-time operation.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Order functions by growth}
+{\bfseries\color{ink} Q2. Order functions by growth}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} Put these functions in increasing asymptotic order. Group any that are \(\Theta\) of one another:\par
+1, log(n), n, n*log(n), \(n^{2}\), \(2^{n}\), n!, log(\(n^{3}\)).
+\par
+\textbf{(b) [2]} Classify \(5n^{3}\) + \(n^{2}\)*log(n) as belonging or not belonging to each of O(\(n^{3}\)), \(\Omega\)(\(n^{3}\)), and \(\Theta\)(\(n^{3}\)). Justify.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Count comparisons and assignments}
+{\bfseries\color{ink} Q3. Count comparisons and assignments}\hfill\textbf{[8 marks]}\par
+arrayMax initializes currentMax = A[0], then compares each A[i] with currentMax for i = 1, ..., n-1, updating currentMax only when A[i] is larger. Count only comparisons A[i] \textgreater{} currentMax and assignments to currentMax, including its initialization.
+\par
+\textbf{(a) [3]} Give both counts for A = [4, 1, 7, 3, 9, 2].\par
+\textbf{(b) [3]} Give the best- and worst-case assignment counts for n distinct elements, with example input orders. How many key comparisons occur in either case?\par
+\textbf{(c) [2]} Give tight best- and worst-case time bounds and explain why different assignment counts do not change the growth class.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Prove bounds from the definitions}
+{\bfseries\color{ink} Q4. Prove bounds from the definitions}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [5]} Prove \(3n^{2}\) + 7n + 5 is \(\Theta\)(\(n^{2}\)) for positive integer n. Give explicit positive constants c0, c1, and n0.
+\par
+\textbf{(b) [3]} Use the definition to prove \(n^{2}\) is not O(n). Do not rely only on a graph or the phrase "grows faster".
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Nested loops}
+{\bfseries\color{ink} Q5. Nested loops}\hfill\textbf{[8 marks]}\par
+For each fragment give the exact number of tick() calls and a tight time bound. tick() takes constant time. Assume n \(\ge\) 1; for (b), n = \(2^{k}\). [4 each]
+\par
+\begin{lstlisting}
+(a) for i = 1 to n:
+        for j = 1 to i:
+            tick()
+
+(b) i = 1
+    while i <= n:
+        for j = 1 to n:
+            tick()
+        i = 2*i
+\end{lstlisting}
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Improve prefix averages}
+{\bfseries\color{ink} Q6. Improve prefix averages}\hfill\textbf{[6 marks]}\par
+For X = [6, 2, 10, 2], A[i] is the average of X[0] through X[i].
+\par
+\textbf{(a) [2]} Compute A.\par
+\textbf{(b) [3]} Write a \(\Theta\)(n)-time algorithm for all prefix averages, using a running sum and real-number division.\par
+\textbf{(c) [1]} Give auxiliary space excluding the output, and output space separately.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: A geometric amount of repeated work}
+{\bfseries\color{ink} Q7. A geometric amount of repeated work}\hfill\textbf{[6 marks]}\par
+Assume n = \(2^{k}\). An algorithm separately sums prefixes of lengths 1, 2, 4, ..., n, starting from sum=0 for each prefix, and outputs one average per prefix.
+\par
+\textbf{(a) [3]} How many additions to sum does it perform in total? Simplify exactly.\par
+\textbf{(b) [2]} Give a tight time bound. Explain why "log(n) prefixes, each costs at most n" gives a valid but loose upper bound.\par
+\textbf{(c) [1]} How many outputs are produced?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Predict scaling}
+{\bfseries\color{ink} Q8. Predict scaling}\hfill\textbf{[4 marks]}\par
+Ignore constants and lower-order terms. When input size increases from 1024 to 2048, by what factor does each operation count change? Show the calculation. [2 each]
+\par
+(a) \(n^{2}\)\par
+(b) n*log(n)
+\par
+\vspace{0.45in}\vfill
+\end{document}

@@ -15,7 +15,7 @@
 // ==========================================================================
 public class QuadraticProbeStep implements SteppingFunction{
     public long step(int i, long data, int size){
-        return 1; 
+        return (long)i * i;
     }
     public String getType(){return "Quadratic Probing";}
 }

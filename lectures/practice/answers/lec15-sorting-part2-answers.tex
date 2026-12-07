@@ -1,0 +1,113 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 15 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 15 - Sorting algorithms, part 2 - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 15 - Sorting algorithms, part 2}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 70 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec15-sorting algorithms - part 2.pdf}}. References below use one-based PDF page numbers.}\par
+{\small\textbf{Conventions.} Sort ascending. For radix sort use stable least-significant-digit passes. Quicksort pivot and partition rules are specified per question.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Quicksort partition with equal keys}
+{\bfseries\color{ink} Q1. Quicksort partition with equal keys}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} L=[2, 1, 3], E=[4, 4, 4], G=[].\par
+\textbf{(b) [2]} Recurse only on L and G. E is already correct relative to both groups, and excluding all equal keys prevents repeatedly repartitioning them. An all-equal array is finished in one linear three-way partition.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 5-6.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: In-place partition trace}
+{\bfseries\color{ink} Q2. In-place partition trace}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} Swap indices 0, 5 \(\to\) [2, 3, 7, 1, 6, 8, 5]. Next scan stops at l=2, r=3; swap \(\to\) [2, 3, 1, 7, 6, 8, 5]. Now l=3, r=2. Final pivot swap (3, 6) \(\to\) [2, 3, 1, 5, 6, 8, 7].\par
+\textbf{(b) [2]} Pivot index=3. Recurse on indices 0..2 and 4..6; do not include the placed pivot. Partitioning does not fully sort either side.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 7-9.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Quicksort time and stack}
+{\bfseries\color{ink} Q3. Quicksort time and stack}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} Sizes n-1 and 0; T(n)=T(n-1)+\(\Theta\)(n). Summing n+(n-1)+...+1 gives \(\Theta\)(\(n^{2}\)).\par
+\textbf{(b) [2]} \(\Theta\)(n log n). Along even the larger branch, size shrinks by a fixed factor 3/4, giving logarithmic depth and linear total partition work per level.\par
+\textbf{(c) [2]} Randomization gives expected O(n log n), not a worst-case guarantee. A sequence of unlucky extreme pivots still gives \(\Theta\)(\(n^{2}\)).\par
+\textbf{(d) [1]} O(log n) balanced; O(n) worst case. In-place partitioning does not eliminate the recursive call stack.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 21-25.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Comparison lower bound}
+{\bfseries\color{ink} Q4. Comparison lower bound}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} There are n! possible relative input orders, each requiring the correct ordering of the distinct records. A correct comparison decision tree needs at least one leaf per possibility. Binary comparisons create at most \(2^{h}\) leaves at height h, so \(2^{h}\)\(\ge\)n! and h\(\ge\)log(n!).\par
+\textbf{(b) [2]} For even n, n! \(\ge\) (n/2)\textasciicircum{}(n/2). Taking logs gives log(n!) \(\ge\) (n/2)*log(n/2)=\(\Omega\)(n log n).\par
+\textbf{(c) [2]} Bucket sort uses bounded integer keys as array indices, gaining information through operations outside the comparison-only model. Its cost also depends on the key-range size N.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 26, 28-32.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Stable buckets and key ranges}
+{\bfseries\color{ink} Q5. Stable buckets and key ranges}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} B0=[(0, B), (0, E)], B1=[(1, D)], B2=[(2, A), (2, C)]. Output [(0, B), (0, E), (1, D), (2, A), (2, C)].\par
+\textbf{(b) [2]} LIFO handling reverses equal-key records within a bucket, violating their original relative order.\par
+\textbf{(c) [3]} Time O(n+N); extra storage O(n+N) for bucket headers and record references in this method. For [-5, 5], use 11 buckets and index k-(-5)=k+5.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 28-36.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Decimal radix trace}
+{\bfseries\color{ink} Q6. Decimal radix trace}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} Units: [720, 355, 436, 457, 657, 329, 839].\par
+Tens: [720, 329, 436, 839, 355, 457, 657].\par
+Hundreds: [329, 355, 436, 457, 657, 720, 839].\par
+\textbf{(b) [2]} Within equal tens digits, stability retains the units order, producing sorted two-digit suffixes. Each later pass must retain the order established for less significant digits.\par
+\textbf{(c) [1]} O(d(n+b)); linear in n when both d and b are fixed constants.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 38-46.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Lexicographic stable passes}
+{\bfseries\color{ink} Q7. Lexicographic stable passes}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} Second-coordinate pass: [(2, 0, C), (2, 1, A), (1, 1, D), (1, 2, B)]. First-coordinate pass: [(1, 1, D), (1, 2, B), (2, 0, C), (2, 1, A)].\par
+\textbf{(b) [2]} The last global stable sort becomes the primary ordering. Sorting second coordinate last would group by second coordinate even across different first coordinates. Least-significant coordinate must be processed first.\par
+\textbf{(c) [1]} Insertion sort and merge sort (take the left item first on equal keys). Standard selection swapping and in-place quicksort are not stable.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 33-40.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Select an algorithm under constraints}
+{\bfseries\color{ink} Q8. Select an algorithm under constraints}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Merge sort; when the next keys are equal, take the left-run record first to preserve original order.\par
+\textbf{(b) [2]} Perform 32 stable binary-bucket passes, each O(n+2), giving O(32n)=O(n). For variable width w, restore the factor: O(w(n+2)), normally written O(wn).
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 25, 36, 41-45.}\par
+\end{minipage}\par\medskip
+\end{document}

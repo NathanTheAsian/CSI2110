@@ -1,0 +1,194 @@
+[
+  {
+    "file": "lec00-introduction-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec00-introduction-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec01-analysis-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec01-analysis-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec02-stacks-queues-deques-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec02-stacks-queues-deques-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec03-lists-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec03-lists-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec04-trees-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec04-trees-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec05-heaps-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec05-heaps-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec07-avl-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec07-avl-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec08-24-trees-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec08-24-trees-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec09-graphs-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec09-graphs-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec10-traversals-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec10-traversals-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec11-shortest-paths-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec11-shortest-paths-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec12-mst-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec12-mst-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec13-hashing-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec13-hashing-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec14-sorting-part1-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec14-sorting-part1-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec15-sorting-part2-exam.pdf",
+    "ok": true,
+    "pages": 4,
+    "layout_warnings": []
+  },
+  {
+    "file": "lec15-sorting-part2-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  },
+  {
+    "file": "wrap-up-cumulative-exam.pdf",
+    "ok": true,
+    "pages": 5,
+    "layout_warnings": []
+  },
+  {
+    "file": "wrap-up-cumulative-answers.pdf",
+    "ok": true,
+    "pages": 2,
+    "layout_warnings": []
+  }
+]

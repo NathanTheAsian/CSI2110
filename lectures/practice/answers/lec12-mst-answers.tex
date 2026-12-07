@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 12 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 12 - Minimum spanning trees - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 12 - Minimum spanning trees}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 70 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec12-minimum spanning tree.pdf}}. References below use one-based PDF page numbers.}\par
+{\small\textbf{Conventions.} For equal weights, order edges by their alphabetized endpoint pair. Prim starts at A and breaks equal vertex-key ties alphabetically. Weights may be negative unless a question says otherwise.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: What an MST optimizes}
+{\bfseries\color{ink} Q1. What an MST optimizes}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} A connected, acyclic spanning subgraph with minimum total edge weight among spanning trees; it has n-1 edges.\par
+\textbf{(b) [2]} No. The MST uses AB and BC, total 4. Its A-to-C path costs 4, whereas the direct edge AC costs 3. Minimum total tree cost and shortest source paths are different objectives.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 4-8, 14.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Prim key updates}
+{\bfseries\color{ink} Q2. Prim key updates}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} key(C)=3, parent(C)=B.\par
+\textbf{(b) [2]} Candidate distance=12+3=15. Dijkstra compares that total path cost with C's current distance.\par
+\textbf{(c) [2]} The smallest weight of a single edge connecting the vertex to any vertex already in the selected set S. It is not a total path length from the start.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 10-14.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Run Prim}
+{\bfseries\color{ink} Q3. Run Prim}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [5]} A first (key 0, no parent edge), then C via AC=2, B via BC=1, D via BD=5, E via DE=2, F via EF=3. One mark per non-root selection with its edge/key.\par
+\textbf{(b) [2]} Total=2+1+5+2+3=13.\par
+\textbf{(c) [1]} After C: B=1, D=8, E=10, F=\(\infty\). Later B improves D to 5; D improves E to 2 and F to 6; E improves F to 3.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 10-29.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Run Kruskal}
+{\bfseries\color{ink} Q4. Run Kruskal}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [5]} Start with six singletons.\par
+BC=1: accept \(\to\) \{B, C\}, \{A\}, \{D\}, \{E\}, \{F\}.\par
+AC=2: accept \(\to\) \{A, B, C\}, \{D\}, \{E\}, \{F\}.\par
+DE=2: accept \(\to\) \{A, B, C\}, \{D, E\}, \{F\}.\par
+EF=3: accept \(\to\) \{A, B, C\}, \{D, E, F\}.\par
+AB=4: reject.\par
+BD=5: accept \(\to\) \{A, B, C, D, E, F\}; stop at five edges.\par
+\textbf{(b) [2]} AB is first rejected: A and B are already connected through A-C-B, so adding AB would close a cycle.\par
+\textbf{(c) [1]} Weight=13, matching Prim.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 40-55.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Cut and cycle properties}
+{\bfseries\color{ink} Q5. Cut and cycle properties}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} Crossing edges: BD=5, CD=8, CE=10. BD is the unique minimum, so it is in every MST.\par
+\textbf{(b) [3]} Cycle C-D-E-C has weights 8, 2, 10. CE is uniquely heaviest. If a spanning tree contained CE, removing it creates a cut; another edge of this cycle crosses that cut and is cheaper, giving a lower-weight spanning tree.\par
+\textbf{(c) [2]} No. In a triangle with all weights 1, each edge is a minimum across a relevant cut and belongs to some MST, but any pair of edges is an MST. No individual edge is in every MST.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 30-35.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Exchange proof}
+{\bfseries\color{ink} Q6. Exchange proof}\hfill\textbf{[6 marks]}\par
+Take any MST T. If it contains e, done. Otherwise adding e creates a cycle, formed by e and the unique path in T between e's endpoints. [2]\par
+Those endpoints lie on opposite sides of the cut, so their T-path has another crossing edge f. Remove that f from the cycle; the result T' is still connected and acyclic, hence a spanning tree. [2]\par
+Because e is a minimum crossing edge, w(e)\(\le\)w(f). Thus w(T')=w(T)+w(e)-w(f)\(\le\)w(T). Minimality of T forces equality; T' is an MST containing e. [2]
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 30, 32-35.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Partitions and Kruskal complexity}
+{\bfseries\color{ink} Q7. Partitions and Kruskal complexity}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} find is O(1); union is O(min(a, b)), updating references only in the smaller cluster.\par
+\textbf{(b) [2]} Whenever a vertex moves, its new cluster has at least twice its old size. It can double from 1 to at most n only floor(log n) times.\par
+\textbf{(c) [2]} All reference updates total O(n log n); edge ordering/processing costs O(m log m). Overall O(n+m log m+n log n), usually written O(m log m+n log n), or O((n+m)log n) for simple graphs with n\(\ge\)2.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 57-61.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Negative weights and disconnection}
+{\bfseries\color{ink} Q8. Negative weights and disconnection}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} No. Cut and exchange arguments compare relative edge weights; they do not require nonnegative path lengths. Prim and Kruskal remain valid for negative weights.\par
+\textbf{(b) [2]} A minimum spanning forest, with one MST for each connected component, including isolated vertices. It contains n-c edges; no single spanning tree exists if c\textgreater{}1.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 30-35, 43, 59.}\par
+\end{minipage}\par\medskip
+\end{document}

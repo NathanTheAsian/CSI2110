@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Wrap-up}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Wrap-up - Cumulative practice final - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Wrap-up - Cumulative practice final}\par
+{\large Practice exam}\par
+\textbf{100 marks} \quad Suggested time: 120 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} Use zero-based arrays, edge-count tree height, and AVL BF = right height - left height. For (2, 4) splits promote the third of four keys. Use alphabetical graph ties. All questions are independent.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Analysis and amortization}
+{\bfseries\color{ink} Q1. Analysis and amortization}\hfill\textbf{[10 marks]}\par
+\textbf{(a) [4]} Give the exact tick count and a tight running-time bound for n=\(2^{k}\):
+\par
+\begin{lstlisting}
+i = 1
+while i <= n:
+    for j = 1 to i: tick()
+    i = 2*i
+\end{lstlisting}
+\textbf{(b) [3]} Prove \(4n^{2}\)+3n is \(\Theta\)(\(n^{2}\)) using explicit constants.\par
+\textbf{(c) [3]} State the worst-case time for one array-list append under doubling, and the amortized cost over m appends from empty. Justify with the copying sum.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Lists, stacks, and queues}
+{\bfseries\color{ink} Q2. Lists, stacks, and queues}\hfill\textbf{[10 marks]}\par
+\textbf{(a) [4]} Start with empty stack S and queue Q. Execute S.push(1), S.push(2), Q.enqueue(S.pop()), S.push(3), Q.enqueue(S.pop()), S.push(Q.dequeue()). Give final S bottom-to-top and Q front-to-back.\par
+\textbf{(b) [3]} Write constant-time remove(p) link updates for a valid data node in a doubly linked list with sentinels, including a size update and returned element.\par
+\textbf{(c) [3]} Compare atIndex(i) and indexOf(p) in an array sequence with stored ranks versus a linked sequence. Explain why known position does not necessarily mean known index.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Trees and traversals}
+{\bfseries\color{ink} Q3. Trees and traversals}\hfill\textbf{[10 marks]}\par
+A binary tree has root K; left child D with children B, F; right child P with left child M and no right child. B, F, M are leaves.
+\par
+\textbf{(a) [4]} Give preorder, inorder, postorder, and breadth-first order.\par
+\textbf{(b) [3]} Give height, number of edges, and whether the tree is full and/or complete. Justify.\par
+\textbf{(c) [3]} A different full binary tree has 21 nodes. Give its internal-node and leaf counts, and explain the equation used.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Heaps and sorting}
+{\bfseries\color{ink} Q4. Heaps and sorting}\hfill\textbf{[10 marks]}\par
+\textbf{(a) [4]} Insert 1 into min-heap [2, 6, 4, 9, 8, 7], showing every swap.\par
+\textbf{(b) [3]} Starting independently from [2, 6, 4, 9, 8, 7], perform removeMin and give the final heap.\par
+\textbf{(c) [3]} Explain the separate costs of bottom-up heap construction and all removals in heapsort; give overall time and auxiliary space for the in-place iterative implementation.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Maps and AVL trees}
+{\bfseries\color{ink} Q5. Maps and AVL trees}\hfill\textbf{[10 marks]}\par
+\textbf{(a) [2]} A map contains (cat, 2). What should put(cat, 9) do to the value and the number of entries?\par
+\textbf{(b) [4]} Start with an empty AVL tree and insert 30, 10, 20, 40, 50. Show the tree after the first repair and the final tree; name both rotation cases.\par
+\textbf{(c) [2]} Compare worst-case search in an arbitrary BST and an AVL tree.\par
+\textbf{(d) [2]} Why can AVL deletion require multiple restructurings while insertion needs only one restructuring site?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: (2,4) trees and hashing}
+{\bfseries\color{ink} Q6. (2,4) trees and hashing}\hfill\textbf{[10 marks]}\par
+\textbf{(a) [4]} A (2, 4) tree has root [20] with children [5, 10, 15] and [30]. Insert 12, promoting the third key of the overflowing child. Give the final tree.\par
+\textbf{(b) [2]} In a (2, 4) deletion, what determines whether transfer or fusion is used?\par
+\textbf{(c) [3]} Insert 8, 15, 22, 3 into an empty linear-probing table of capacity 7 with h(k)=k mod 7. Give the final table, then replace the entry for 15 by the correct deletion marker.\par
+\textbf{(d) [1]} Why must a search continue past that marker?
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Graph representation and traversals}
+{\bfseries\color{ink} Q7. Graph representation and traversals}\hfill\textbf{[10 marks]}\par
+Use undirected vertices A, B, C, D, E and edges AB, AC, BD, CD, DE. Process neighbours alphabetically.
+\par
+\textbf{(a) [3]} Give adjacency lists and the degree sum.\par
+\textbf{(b) [3]} Give recursive DFS discovery order from A and its discovery edges.\par
+\textbf{(c) [2]} Give BFS order and a minimum-edge path from A to E.\par
+\textbf{(d) [2]} Give traversal time for adjacency lists versus a matrix.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Dijkstra versus Prim}
+{\bfseries\color{ink} Q8. Dijkstra versus Prim}\hfill\textbf{[10 marks]}\par
+Use the undirected triangle AB=2, AC=3, BC=2. Start both algorithms at A.
+\par
+\textbf{(a) [4]} Give Dijkstra's extraction order, final distance labels, and parent edges.\par
+\textbf{(b) [3]} Give Prim's extraction order, selected edges, and total tree weight.\par
+\textbf{(c) [3]} Explain precisely why their update for C differs when B is processed. Is Dijkstra's resulting tree necessarily an MST?
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q9: Kruskal and correctness}
+{\bfseries\color{ink} Q9. Kruskal and correctness}\hfill\textbf{[10 marks]}\par
+Use undirected edges AB=1, BC=2, AC=3, CD=4, BD=5 on vertices A, B, C, D.
+\par
+\textbf{(a) [4]} Trace Kruskal until the MST is complete, including any rejected edge, and give total weight.\par
+\textbf{(b) [3]} Explain the rejection using clusters and a cycle.\par
+\textbf{(c) [3]} Give an exchange argument that the lightest edge across a cut belongs to some MST; be careful about equal weights.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q10: Sorting, stability, and algorithm choice}
+{\bfseries\color{ink} Q10. Sorting, stability, and algorithm choice}\hfill\textbf{[10 marks]}\par
+\textbf{(a) [3]} Use stable two-pass decimal LSD radix sort on [42, 13, 31, 22, 11]. Show both passes.\par
+\textbf{(b) [3]} Give tight worst-case time bounds for insertion sort, merge sort, and ordinary two-way quicksort; state which can guarantee stability in the lecture implementations.\par
+\textbf{(c) [2]} What is the comparison-sorting worst-case lower bound, and why can radix sort beat it for fixed-width integers?\par
+\textbf{(d) [2]} Choose a sort for a small nearly sorted array, then for arbitrary records requiring stability and a worst-case O(n log n) guarantee.
+\par
+\vspace{0.45in}\vfill
+\end{document}

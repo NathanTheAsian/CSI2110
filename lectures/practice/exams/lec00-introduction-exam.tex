@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 00}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 00 - Introduction - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 00 - Introduction}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 50 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Logical structure and implementation}
+{\bfseries\color{ink} Q1. Logical structure and implementation}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Explain the difference between a logical data structure and its physical implementation. Give one example of a logical structure with two possible implementations.
+\par
+\textbf{(b) [2]} An array stores references to Student objects. Does changing a field of one Student require shifting array elements? Explain.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Array insertion and deletion}
+{\bfseries\color{ink} Q2. Array insertion and deletion}\hfill\textbf{[6 marks]}\par
+An array of capacity 8 holds the logical list [8, 3, 6, 1, 9]. Unused cells are not part of the list.
+\par
+\textbf{(a) [3]} Insert 7 at index 2. Show the resulting logical list and count the existing elements shifted. Do not count writing 7.
+\par
+\textbf{(b) [3]} From that result, remove the element at index 4 while preserving order. Give the returned element, final list, and number of existing elements shifted.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Singly linked references}
+{\bfseries\color{ink} Q3. Singly linked references}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} Initially head points to 2 \(\to\) 5 \(\to\) 8 \(\to\) null. Trace the following statements. Draw the reachable list after all four statements and identify the original or new nodes no longer reachable from head.
+\par
+\begin{lstlisting}
+p = head.next
+p.next = new Node(7, p.next)
+head = head.next
+p.next = p.next.next
+\end{lstlisting}
+\textbf{(b) [4]} Write addFirst(x) for a singly linked list with head, tail, and size fields. Handle an empty list and state which references change.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Doubly linked updates}
+{\bfseries\color{ink} Q4. Doubly linked updates}\hfill\textbf{[8 marks]}\par
+A doubly linked list has permanent header and trailer sentinels. p is a valid data node, a = p.prev, and z is a newly allocated node.
+\par
+\textbf{(a) [4]} Give the four link assignments that insert z immediately before p.
+\par
+\textbf{(b) [2]} Give the two link assignments that unlink p from a doubly linked list.
+\par
+\textbf{(c) [2]} Explain why these updates do not require traversing the list and how sentinels help at the ends.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Choose the storage representation}
+{\bfseries\color{ink} Q5. Choose the storage representation}\hfill\textbf{[8 marks]}\par
+For each workload, choose an array, a singly linked list, or a doubly linked list. Give a reason tied to the dominant operation. Assume references to relevant nodes are already available where stated.
+\par
+\textbf{(a) [2]} Repeatedly read the element at arbitrary index i.
+\par
+\textbf{(b) [2]} Repeatedly prepend elements, with forward-only traversal and minimal link overhead.
+\par
+\textbf{(c) [2]} Frequently remove a known node, including the last one, and traverse in both directions.
+\par
+\textbf{(d) [2]} Explain why the statement "every linked-list insertion is constant time" is incomplete when the caller supplies only an index.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: What does a tail pointer buy?}
+{\bfseries\color{ink} Q6. What does a tail pointer buy?}\hfill\textbf{[6 marks]}\par
+For each operation below, state whether it can be done with a constant number of link operations or requires traversal in the worst case. Explain briefly. The singly linked list stores both head and tail.
+\par
+\textbf{(a) [2]} Append an element.\par
+\textbf{(b) [2]} Remove the first element.\par
+\textbf{(c) [2]} Remove the last element of a list with at least two nodes.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Java references and generic elements}
+{\bfseries\color{ink} Q7. Java references and generic elements}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} What are the values of a and b after this code? Explain the difference between the two assignments to b.
+\par
+\begin{lstlisting}
+int[] a = {4, 9};
+int[] b = a;
+b[0] = 7;
+b = new int[] {1, 2};
+b[1] = 8;
+\end{lstlisting}
+\textbf{(b) [2]} Why can a generic list declared with element type String also be implemented using the same node structure as one declared with element type Integer? What changes and what stays the same?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Repair an empty-list bug}
+{\bfseries\color{ink} Q8. Repair an empty-list bug}\hfill\textbf{[4 marks]}\par
+This addLast method assumes head is non-null. Rewrite it to work for empty and nonempty singly linked lists. Only head is stored; there is no tail field. State the worst-case running time for a list of n elements.
+\par
+\begin{lstlisting}
+p = head
+while p.next != null:
+    p = p.next
+p.next = new Node(x, null)
+\end{lstlisting}
+\vspace{0.45in}\vfill
+\end{document}

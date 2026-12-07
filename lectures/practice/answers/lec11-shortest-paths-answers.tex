@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 11 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 11 - Shortest paths - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 11 - Shortest paths}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec11-shortest paths.pdf}}. References below use one-based PDF page numbers.}\par
+{\small\textbf{Conventions.} Use Dijkstra with strict-improvement relaxation and stored parent pointers. Break equal tentative-distance ties alphabetically. \(\infty\) means unreachable so far.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: What shortest means}
+{\bfseries\color{ink} Q1. What shortest means}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Edge count counts hops; path weight sums edge weights. BFS minimizes both when all edges have the same nonnegative weight (in particular, all weight 1).\par
+\textbf{(b) [2]} Edge weights must be nonnegative for the standard guarantee. Zero-weight edges are allowed. Strictly positive weights are not necessary.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 4-8.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Relaxation and parents}
+{\bfseries\color{ink} Q2. Relaxation and parents}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} Candidate to v is 6+3=9\textless{}10: set D(v)=9 and parent(v)=u. Candidate to w is 6+5=11\textgreater{}8: leave D(w)=8 and its parent unchanged.\par
+\textbf{(b) [2]} Decrease v's key in the queue to 9 and restore the heap order, usually by up-heap via its stored entry/locator.\par
+\textbf{(c) [1]} Leave the existing label and parent unchanged. Other tie conventions can work, but this exam specifies strict improvement.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 17-18.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Full Dijkstra trace}
+{\bfseries\color{ink} Q3. Full Dijkstra trace}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [6]} One mark per row:
+\par
+\begin{lstlisting}
+removed     S  A  B  C   D   E
+S           0  4  1  INF INF INF
+B           0  3  1  6   INF INF
+A           0  3  1  4   10  INF
+C           0  3  1  4   7   10
+D           0  3  1  4   7   8
+E           0  3  1  4   7   8
+\end{lstlisting}
+\textbf{(b) [2]} parent(B)=S; parent(A)=B; parent(C)=A; parent(D)=C; parent(E)=D.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 8-18, 27-37.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Recover paths and handle unreachable vertices}
+{\bfseries\color{ink} Q4. Recover paths and handle unreachable vertices}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} S\(\to\)B\(\to\)A\(\to\)C\(\to\)D\(\to\)E, cost 1+2+1+3+1=8. Reverse the chain E, D, C, A, B, S from parent pointers.\par
+\textbf{(b) [3]} D(F)=\(\infty\) and parent(F)=null. First check whether the distance is finite; if not, report "no path". Otherwise follow parents to S and reverse. Do not report the singleton [F] as a path from S.\par
+\textbf{(c) [2]} A directed edge permits travel only from its source to its destination. Reversing it can create routes that are absent in the given graph.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 6, 18, 27.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Why extracting the minimum is safe}
+{\bfseries\color{ink} Q5. Why extracting the minimum is safe}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} a is settled, so D(a)=\(\delta\)(s, a). Shortest-path prefixes are shortest, hence relaxing a\(\to\)b gives D(b) \(\le\) \(\delta\)(s, a)+w(a, b)=\(\delta\)(s, b). Tentative finite labels are actual path costs, so D(b) \(\ge\) \(\delta\)(s, b); equality follows.\par
+\textbf{(b) [3]} Minimum selection gives D(v) \(\le\) D(b). Nonnegative remaining edges give \(\delta\)(s, b) \(\le\) \(\delta\)(s, v), and actual-path labels give \(\delta\)(s, v) \(\le\) D(v). Thus D(v) \(\le\) D(b)=\(\delta\)(s, b) \(\le\) \(\delta\)(s, v) \(\le\) D(v); all are equal.\par
+\textbf{(c) [2]} Zero-weight edges can produce ties. For example S\(\to\)B=1, B\(\to\)A=0, S\(\to\)A=1: alphabetical tie-breaking can settle A before B, even though S, B, A is also a shortest path. The proof needs non-strict inequalities, not a strict earlier-settlement claim.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 7, 20-21 (the proof here explicitly handles zero-weight ties).}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: A negative-edge counterexample}
+{\bfseries\color{ink} Q6. A negative-edge counterexample}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} After S, labels are A=2 and B=5. A settles first at 2. B later offers cost 5-4=1, but A is already settled. Reported 2; true shortest distance is 1 via S, B, A.\par
+\textbf{(b) [2]} A path prefix can have greater weight than the full path once a negative edge is appended. The nonnegative-weight inequality used to justify permanent settlement fails.\par
+\textbf{(c) [1]} It shows the algorithm is not guaranteed correct with negative edges; some such inputs may still happen to work.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 8, 20-21.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Representation and queue costs}
+{\bfseries\color{ink} Q7. Representation and queue costs}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} O(n) initialization, n extractions at O(log n), and at most O(m) relaxations/updates at O(log n): O((n+m)log n).\par
+\textbf{(b) [2]} Minimum selection scans remaining vertices, totalling O(\(n^{2}\)); edge scans/updates take O(m). Total O(\(n^{2}\)+m), which is O(\(n^{2}\)) for a simple graph.\par
+\textbf{(c) [1]} The unsorted-sequence version: O(\(n^{2}\)), versus O(\(n^{2}\) log n) for the specified heap version.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 23-26.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: A priority-queue implementation bug}
+{\bfseries\color{ink} Q8. A priority-queue implementation bug}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} The heap may still rank v by its old, larger key, so it can extract another vertex that does not have minimum current tentative distance.\par
+\textbf{(b) [2]} Locate v's heap entry through a stored reference, change its key, and up-heap it, updating any locator positions during swaps. A smaller key can violate the parent-child heap order and must be repositioned.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 18, 23.}\par
+\end{minipage}\par\medskip
+\end{document}

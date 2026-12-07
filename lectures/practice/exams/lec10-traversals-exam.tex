@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 10}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 10 - Graph traversals - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 10 - Graph traversals}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} Use adjacency lists and alphabetical neighbour order. Mark vertices when discovered. Classify each undirected edge once.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Spanning trees and forests}
+{\bfseries\color{ink} Q1. Spanning trees and forests}\hfill\textbf{[4 marks]}\par
+Use the undirected graph V=\{A, B, C, D, E, F, G\}, E=\{AB, AC, BD, BE, CE, DF, EF\}. G is isolated. Process neighbours alphabetically; a whole-graph traversal considers roots alphabetically.
+\par
+\textbf{(a) [2]} Give the connected components. Can one spanning tree cover the entire graph?\par
+\textbf{(b) [2]} How many discovery edges will DFSAll or BFSAll produce? Explain the formula using the number of components.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Breadth-first search trace}
+{\bfseries\color{ink} Q2. Breadth-first search trace}\hfill\textbf{[6 marks]}\par
+Use the undirected graph V=\{A, B, C, D, E, F, G\}, E=\{AB, AC, BD, BE, CE, DF, EF\}. G is isolated. Process neighbours alphabetically; a whole-graph traversal considers roots alphabetically.
+\par
+Run BFS from A only.\par
+\textbf{(a) [2]} Give the dequeue/visit order.\par
+\textbf{(b) [2]} Give distance layers and the unreachable vertex.\par
+\textbf{(c) [2]} List discovery edges and the remaining non-tree edges in A's component.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Depth-first search trace}
+{\bfseries\color{ink} Q3. Depth-first search trace}\hfill\textbf{[8 marks]}\par
+Use the undirected graph V=\{A, B, C, D, E, F, G\}, E=\{AB, AC, BD, BE, CE, DF, EF\}. G is isolated. Process neighbours alphabetically; a whole-graph traversal considers roots alphabetically.
+\par
+Run recursive DFS from A only.\par
+\textbf{(a) [3]} Give discovery order and finish order (the order recursive calls return).\par
+\textbf{(b) [3]} Give all discovery edges and all back edges.\par
+\textbf{(c) [2]} Give the root-to-C path in the DFS tree and explain whether it is a minimum-edge path in the original graph.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: BFS paths and discovery marking}
+{\bfseries\color{ink} Q4. BFS paths and discovery marking}\hfill\textbf{[8 marks]}\par
+Use the undirected graph V=\{A, B, C, D, E, F, G\}, E=\{AB, AC, BD, BE, CE, DF, EF\}. G is isolated. Process neighbours alphabetically; a whole-graph traversal considers roots alphabetically.
+\par
+\textbf{(a) [3]} From the BFS rooted at A, list parent pointers for all reachable non-root vertices and reconstruct a shortest A-to-F path.\par
+\textbf{(b) [3]} Explain why marking only when a vertex is dequeued can cause duplicate enqueues. Use vertex E in this graph.\par
+\textbf{(c) [2]} If edges have unequal positive weights, does the BFS path necessarily have minimum total weight? Give a small numerical counterexample.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Label all connected components}
+{\bfseries\color{ink} Q5. Label all connected components}\hfill\textbf{[8 marks]}\par
+Write an algorithm that assigns each vertex of an undirected graph a component number, using BFS or DFS. The graph may have isolated vertices.
+\par
+\textbf{(a) [6]} Give pseudocode with initialization, an outer loop, and a traversal that propagates the component label. Return the number of components.\par
+\textbf{(b) [2]} Explain why calling a traversal from one arbitrary vertex is insufficient and why an isolated vertex still receives a label.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Traversal complexity}
+{\bfseries\color{ink} Q6. Traversal complexity}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} Derive O(n+m) time for BFSAll on an adjacency-list graph, accounting for vertex work and edge incidences.\par
+\textbf{(b) [2]} Give the bound using an adjacency matrix and explain what changes.\par
+\textbf{(c) [1]} Give worst-case auxiliary space for labels, parents, and a queue, excluding graph storage.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Reason about traversal trees}
+{\bfseries\color{ink} Q7. Reason about traversal trees}\hfill\textbf{[6 marks]}\par
+For each statement, say true or false and justify. The graph is undirected, and levels refer to a BFS rooted in one connected component. [2 each]
+\par
+(a) Every edge joins vertices whose BFS levels differ by at most one.\par
+(b) A non-tree DFS edge can join two vertices in unrelated completed DFS branches.\par
+(c) Any discovery-edge tree produced by BFS or DFS is necessarily a minimum-weight spanning tree.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Choose BFS or DFS}
+{\bfseries\color{ink} Q8. Choose BFS or DFS}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} You need a route with the fewest doors through an unweighted maze. Which traversal gives that guarantee, and how do you recover the route?\par
+\textbf{(b) [2]} You only need to determine whether a route exists and want to explore one branch deeply before backtracking. Which traversal fits, and what structure supports it?
+\par
+\vspace{0.45in}\vfill
+\end{document}

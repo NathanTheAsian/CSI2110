@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 04 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 04 - Trees and binary trees - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 04 - Trees and binary trees}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec04-tree and binary tree.pdf}}. References below use one-based PDF page numbers.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Tree terminology}
+{\bfseries\color{ink} Q1. Tree terminology}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} H has depth 3; the tree has height 3. H's ancestors are F, C, A.\par
+\textbf{(b) [2]} Four internal nodes (A, B, C, F), four leaves (D, E, G, H), and seven edges. It is not full because F has only one child.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 8-20.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Four traversal orders}
+{\bfseries\color{ink} Q2. Four traversal orders}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} Preorder: A, B, D, E, C, F, H, G.\par
+Inorder: D, B, E, A, F, H, C, G.\par
+Postorder: D, E, B, H, F, G, C, A.\par
+Breadth-first: A, B, C, D, E, F, G, H.\par
+\textbf{(b) [2]} Postorder: evaluate both operand subtrees before applying the operator at their parent. Inorder with parentheses is useful for printing, not directly computing, the expression.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 37-67.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Reconstruct a binary tree}
+{\bfseries\color{ink} Q3. Reconstruct a binary tree}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [5]} First in preorder is root M. Inorder splits into [B, F, H] and [P, T, W]. The left root is F with children B, H; the right root is T with children P, W.
+\par
+\begin{lstlisting}
+Node   Left   Right
+M      F      T
+F      B      H
+T      P      W
+\end{lstlisting}
+\textbf{(b) [2]} B, H, F, P, W, T, M.\par
+\textbf{(c) [1]} Yes: every internal node has two children and all leaves have depth 2. Height = 2.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 14, 40-50.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Counting nodes and proving a property}
+{\bfseries\color{ink} Q4. Counting nodes and proving a property}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [2]} Minimum \(2^{4}\)=16; maximum \(2^{5}\)-1=31.\par
+\textbf{(b) [2]} Leaves=14; total nodes=27.\par
+\textbf{(c) [4]} Let I be internal nodes and L leaves. Each internal node contributes two child edges, so edges=2I. Any tree on I+L nodes has I+L-1 edges. Hence 2I=I+L-1 and L=I+1. Award 1 for each count, 1 for equality, 1 for conclusion.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 19-32.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Iterative preorder and space}
+{\bfseries\color{ink} Q5. Iterative preorder and space}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [5]}
+\par
+\begin{lstlisting}
+if root == null: return
+S.push(root)
+while not S.isEmpty():
+    v = S.pop()
+    visit(v)
+    if v.right != null: S.push(v.right)
+    if v.left  != null: S.push(v.left)
+\end{lstlisting}
+Push right before left so the left child is popped first. Award 1 for empty handling, 2 for the loop/visit, 1 for child checks, 1 for order.\par
+\textbf{(b) [3]} \(\Theta\)(n) time. Recursive DFS uses O(h+1) stack space, up to O(n) for a chain. BFS uses O(n) worst-case queue space, attained on wide trees; a chain needs only O(1) queue space.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 47-59, 68.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Array representation}
+{\bfseries\color{ink} Q6. Array representation}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} Indices 0, 2, 6, 14. Minimum array length is 15, including the holes.\par
+\textbf{(b) [2]} Parent=floor((4-1)/2)=1. Left child index 9 exists; right child index 10 does not, since valid occupied indices are 0..9.\par
+\textbf{(c) [1]} A right chain of n nodes reaches index \(2^{n}\)-2, requiring \(2^{n}\)-1 cells despite only n stored nodes.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 75-77.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Expression trees and Euler tours}
+{\bfseries\color{ink} Q7. Expression trees and Euler tours}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} Root * has left child - and right child +. The - node has children 7, 2; the + node has children 3, 5.\par
+\textbf{(b) [2]} Postfix: 7 2 - 3 5 + *. Value=(7-2)*(3+5)=40.\par
+\textbf{(c) [2]} Before left: '('. Between left and right: the operator. After right: ')'. At a leaf print its operand without recursive subtree visits.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 61-66.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: General trees with binary links}
+{\bfseries\color{ink} Q8. General trees with binary links}\hfill\textbf{[4 marks]}\par
+Left links: R.left=A; A.left=D; C.left=F. [1]\par
+Right links: A.right=B; B.right=C; D.right=E. [1]\par
+All other links are null. [1]\par
+Left means first child in the original tree; right means next sibling, not an original child. [1]
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 79-81.}\par
+\end{minipage}\par\medskip
+\end{document}

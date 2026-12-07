@@ -1,0 +1,108 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 13}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 13 - Hash tables - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 13 - Hash tables}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} All table indices are zero-based. Probe counts include the final successful or empty cell. EMPTY means never occupied; AVAILABLE is a deletion tombstone.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Hash function architecture}
+{\bfseries\color{ink} Q1. Hash function architecture}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Distinguish a hash-code map from a compression map, including their output ranges.\par
+\textbf{(b) [2]} Why can a hash table use much less memory than a direct-address table, and what new problem must it handle?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Hash-code calculations}
+{\bfseries\color{ink} Q2. Hash-code calculations}\hfill\textbf{[6 marks]}\par
+Use character codes a=97, b=98. Ignore integer overflow.
+\par
+\textbf{(a) [2]} Compute the component-sum hash codes for "ab" and "ba".\par
+\textbf{(b) [2]} Compute their polynomial codes with base 31: code(xy)=31*code(x)+code(y).\par
+\textbf{(c) [2]} Compress the polynomial codes with y mod 11. What information did the polynomial code capture that the component sum did not?
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Separate chaining}
+{\bfseries\color{ink} Q3. Separate chaining}\hfill\textbf{[8 marks]}\par
+An empty table has N=11 and h(k)=k mod 11. Insert distinct keys 12, 23, 34, 8, 19, 30 using separate chaining; append new entries to their bucket's tail.
+\par
+\textbf{(a) [3]} Show all nonempty buckets in order.\par
+\textbf{(b) [2]} How many key comparisons does find(34) make when scanning from a bucket's head? What about unsuccessful find(45)?\par
+\textbf{(c) [2]} Delete 23 and show the affected bucket.\par
+\textbf{(d) [1]} Give the load factor before deletion.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Linear probing}
+{\bfseries\color{ink} Q4. Linear probing}\hfill\textbf{[8 marks]}\par
+An empty table has N=7, h(k)=k mod 7, and probe sequence (h(k)+i) mod 7 for i=0, 1, ... . Insert 10, 17, 24, 5, 12 in that order.
+\par
+\textbf{(a) [5]} For each insertion list every probed index and its final location.\par
+\textbf{(b) [1]} Give the final array at indices 0..6.\par
+\textbf{(c) [2]} List probes for unsuccessful find(19), including the stopping cell.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Deletion tombstones}
+{\bfseries\color{ink} Q5. Deletion tombstones}\hfill\textbf{[8 marks]}\par
+Start with the linear-probing table [12, EMPTY, EMPTY, 10, 17, 24, 5], using N=7 and h(k)=k mod 7.
+\par
+\textbf{(a) [3]} Remove 17, marking its cell AVAILABLE. Trace find(24).\par
+\textbf{(b) [2]} Show why setting that cell to EMPTY would be incorrect.\par
+\textbf{(c) [3]} Insert key 31, which is guaranteed new, reusing the first AVAILABLE cell. Show its probe sequence up to insertion and the final table. If duplicate keys were possible in a map, what extra check would be needed before committing to that tombstone?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Quadratic probing and double hashing}
+{\bfseries\color{ink} Q6. Quadratic probing and double hashing}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [3]} With N=11 and home index 2, list the first six quadratic-probe indices (2+\(i^{2}\)) mod 11, starting at i=0. Is quadratic probing guaranteed to visit all cells?\par
+\textbf{(b) [3]} For key 24, use h(k)=k mod 11 and d(k)=7-(k mod 7). List the first six double-hash probes (h(k)+i*d(k)) mod 11. Why does a nonzero step smaller than prime N visit every cell eventually?
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Expected versus worst-case performance}
+{\bfseries\color{ink} Q7. Expected versus worst-case performance}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [2]} Under simple uniform hashing, what is the expected chain length for n entries in N buckets, and the expected lookup-time bound?\par
+\textbf{(b) [2]} Give the worst case for chaining and explain why a small load factor alone cannot rule it out.\par
+\textbf{(c) [2]} Explain qualitatively what happens to open-addressing search cost as \(\alpha\) approaches 1, and why resizing requires rehashing rather than just copying entries into the same indices of a larger table.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Collision probability}
+{\bfseries\color{ink} Q8. Collision probability}\hfill\textbf{[4 marks]}\par
+Three distinct keys hash independently and uniformly into five buckets.
+\par
+\textbf{(a) [2]} Compute the probability of no collision.\par
+\textbf{(b) [2]} Compute the probability of at least one collision and explain why this is not the same question as whether one particular pair collides.
+\par
+\vspace{0.45in}\vfill
+\end{document}

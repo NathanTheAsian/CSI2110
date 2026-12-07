@@ -1,0 +1,53 @@
+﻿ToyTest
+Table Size: 11
+Testing Linear Probing
+All Elements In: true
+Brown Value is 2: true
+jumps Value is 4: true
+Brown Value is 25: true
+
+Testing Quadratic Probing
+All Elements In: true
+Brown Value is 2: true
+jumps Value is 4: true
+Brown Value is 25: true
+
+Testing Double Hashing
+All Elements In: true
+Brown Value is 2: true
+jumps Value is 4: true
+Brown Value is 25: true
+
+Testing Quadratic Double Hashing
+All Elements In: true
+Brown Value is 2: true
+jumps Value is 4: true
+Brown Value is 25: true
+
+Testing Chaining
+All Elements In: true
+Brown Value is 2: true
+jumps Value is 4: true
+Brown Value is 25: true
+
+HashingTest
+File Size 4113 words
+Table Size: 1009
+Type: Linear Probing, Elements: 993, Load Factor: 0.984143, Total number of Probes: 16553, Average Probe Depth: 16.66968781470292, Count for word "The": 151
+Type: Quadratic Probing, Elements: 993, Load Factor: 0.984143, Total number of Probes: 8621, Average Probe Depth: 8.681772406847935, Count for word "The": 151
+Type: Double Hashing, Elements: 993, Load Factor: 0.984143, Total number of Probes: 8158, Average Probe Depth: 8.215508559919437, Count for word "The": 151
+Type: Quadratic Double Hashing, Elements: 993, Load Factor: 0.984143, Total number of Probes: 7967, Average Probe Depth: 8.023162134944613, Count for word "The": 151
+Type: Chaining, Elements: 993, Load Factor: 0.984143, Total Collisions: 351, Count for word "The": 151
+
+File Size 23998 words
+Table Size: 4283
+Type: Linear Probing, Elements: 4255, Load Factor: 0.993463, Total number of Probes: 185731, Average Probe Depth: 43.65005875440658, Count for word "The": 1614
+Type: Quadratic Probing, Elements: 4255, Load Factor: 0.993463, Total number of Probes: 49382, Average Probe Depth: 11.605640423031728, Count for word "The": 1614
+Type: Double Hashing, Elements: 4255, Load Factor: 0.993463, Total number of Probes: 47247, Average Probe Depth: 11.103877790834312, Count for word "The": 1614
+Type: Quadratic Double Hashing, Elements: 4255, Load Factor: 0.993463, Total number of Probes: 47911, Average Probe Depth: 11.259929494712104, Count for word "The": 1614
+Type: Chaining, Elements: 4255, Load Factor: 0.993463, Total Collisions: 1569, Count for word "The": 1614
+
+HashTableVerification
+File Size 4113 words
+File Size 23998 words
+PASS: 576833 checks, including every corpus word frequency.

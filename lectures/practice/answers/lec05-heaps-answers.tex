@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 05 / ANSWERS}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 05 - Priority queues and heaps - Worked answer key},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 05 - Priority queues and heaps}\par
+{\large Worked answer key}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Marking guide: award credit for equivalent correct methods. Follow-through credit is appropriate for a consistent trace after a minor arithmetic error.\par
+{\small Source: \texttt{\detokenize{lec05-priority and heap.pdf}}. References below use one-based PDF page numbers.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Priority and total order}
+{\bfseries\color{ink} Q1. Priority and total order}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} removeMin returns an entry with the smallest key; dequeue returns the earliest still-enqueued element. Priority order need not match arrival order.\par
+\textbf{(b) [2]} (1, 4), (1, 9), (2, 3), (2, 8). The minimum is (1, 4): compare first coordinate, then second to break ties.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 5-13.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Recognize a min-heap}
+{\bfseries\color{ink} Q2. Recognize a min-heap}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} H1 is valid: each parent is \(\le\) its children. H2 is invalid because index 1 has value 5 and its child at index 4 has value 3.\par
+\textbf{(b) [2]} No. Heap order constrains ancestor-child relations, not siblings or arbitrary array neighbours. In H1, 5 precedes 4 in the array even though 5\textgreater{}4.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 22-24.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Insert, then remove the minimum}
+{\bfseries\color{ink} Q3. Insert, then remove the minimum}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [4]} Append: [3, 7, 5, 12, 9, 8, 2]. Swap indices 6 and 2: [3, 7, 2, 12, 9, 8, 5]. Swap indices 2 and 0: [2, 7, 3, 12, 9, 8, 5].\par
+\textbf{(b) [4]} Return 2. Move last key 5 to root and shrink: [5, 7, 3, 12, 9, 8]. Swap indices 0 and 2: [3, 7, 5, 12, 9, 8]. At index 2, the only child is 8, so stop.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 26-39.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Bottom-up construction}
+{\bfseries\color{ink} Q4. Bottom-up construction}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [5]}
+\par
+\begin{lstlisting}
+i=2: [9,4,2,1,3,6,7]
+i=1: [9,1,2,4,3,6,7]
+i=0: [1,3,2,4,9,6,7]
+\end{lstlisting}
+At i=0, first swap 9 with 1, then with 3. Award 1 each for the first two stages and 3 for the root's two swaps/final result.\par
+\textbf{(b) [3]} Most nodes are near leaves. The number with height at least j is at most n/\(2^{j}\), so total potential downward steps are at most sum(j\(\ge\)1) n/\(2^{j}\) \textless{} n. Including constant per-node work gives O(n). Charging every node log n overestimates the work.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 41-53.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Implement down-heap}
+{\bfseries\color{ink} Q5. Implement down-heap}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [6]}
+\par
+\begin{lstlisting}
+while 2*i+1 < n:
+    j = 2*i+1
+    if j+1 < n and A[j+1] < A[j]:
+        j = j+1
+    if A[i] <= A[j]: break
+    swap(A[i], A[j])
+    i = j
+\end{lstlisting}
+Award 1 for loop bounds, 2 for safe smaller-child selection, 1 for stop rule, 1 for swap, 1 for advancing i.\par
+\textbf{(b) [2]} O(log n) worst-case time and O(1) auxiliary space. For a heap of height h, the downward walk has at most h steps.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 27-33.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Choose a priority queue}
+{\bfseries\color{ink} Q6. Choose a priority queue}\hfill\textbf{[6 marks]}\par
+Costs (insert, min, removeMin):\par
+Unsorted list: O(1), O(n), O(n).\par
+Sorted list: O(n), O(1), O(1).\par
+Heap: O(log n), O(1), O(log n). [1 per correct row]
+\par
+(a) Unsorted list: n insertions plus one scan take O(n) total. [1]\par
+(b) Heap: both changing operations have O(log n) worst-case cost, avoiding linear work on every insertion or minimum removal. [2]
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 15-20, 39.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: In-place heapsort}
+{\bfseries\color{ink} Q7. In-place heapsort}\hfill\textbf{[6 marks]}\par
+\textbf{(a) [4]} Round 1: swap 9 with 2, then restore the length-5 heap: [8, 7, 2, 1, 3 | 9]. Round 2: swap 8 with 3, then restore the length-4 heap: [7, 3, 2, 1 | 8, 9]. Award 2 per round.\par
+\textbf{(b) [2]} O(n) construction plus O(n log n) extraction gives O(n log n) overall. Iterative in-place heapsort uses O(1) auxiliary space.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 61-72.}\par
+\end{minipage}\par\medskip
+\Needspace{6\baselineskip}
+\begin{minipage}{\linewidth}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Heap limitations}
+{\bfseries\color{ink} Q8. Heap limitations}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} That branching rule requires the BST order property. Heap order gives no left-versus-right key ranges; either subtree can contain k.\par
+\textbf{(b) [2]} O(n) worst-case search, because many or all entries may need inspection. Height is floor(log(n)) because the tree is complete.
+\par
+{\footnotesize\color{gray} Review: source PDF pp. 22-24.}\par
+\end{minipage}\par\medskip
+\end{document}

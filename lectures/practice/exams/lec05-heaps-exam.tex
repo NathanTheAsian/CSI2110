@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 05}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 05 - Priority queues and heaps - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 05 - Priority queues and heaps}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Priority and total order}
+{\bfseries\color{ink} Q1. Priority and total order}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} How does removeMin() in a priority queue differ from dequeue() in an ordinary queue?\par
+\textbf{(b) [2]} Sort the keys (2, 8), (1, 9), (2, 3), (1, 4) in lexicographic order. Which entry would a min-priority queue return first?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Recognize a min-heap}
+{\bfseries\color{ink} Q2. Recognize a min-heap}\hfill\textbf{[6 marks]}\par
+All arrays below represent complete binary trees in level order.
+\par
+\textbf{(a) [4]} Decide which are min-heaps. For each invalid array identify a parent-child violation.\par
+H1=[2, 5, 4, 9, 7, 6, 8]; H2=[2, 5, 4, 9, 3, 6, 8].\par
+\textbf{(b) [2]} Must a min-heap's array be globally sorted? Give a reason using H1.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Insert, then remove the minimum}
+{\bfseries\color{ink} Q3. Insert, then remove the minimum}\hfill\textbf{[8 marks]}\par
+Start with min-heap H=[3, 7, 5, 12, 9, 8].
+\par
+\textbf{(a) [4]} Insert 2. Show the array after appending and after every up-heap swap.\par
+\textbf{(b) [4]} From the result, perform removeMin(). State the returned key; show the array after replacing the root with the last element and after every down-heap swap. Always swap with the smaller child.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Bottom-up construction}
+{\bfseries\color{ink} Q4. Bottom-up construction}\hfill\textbf{[8 marks]}\par
+Build a min-heap from [9, 4, 7, 1, 3, 6, 2] using down-heap at internal indices floor(n/2)-1 down to 0. Use the smaller child.
+\par
+\textbf{(a) [5]} Show the array after finishing each internal index.\par
+\textbf{(b) [3]} Explain why bottom-up construction is O(n), even though one down-heap can take O(log n).
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Implement down-heap}
+{\bfseries\color{ink} Q5. Implement down-heap}\hfill\textbf{[8 marks]}\par
+Write downHeap(A, i, n) for a min-heap stored in A[0..n-1]. Both child subtrees of i are already heaps. Handle zero, one, or two children; do not use indices \(\ge\) n.
+\par
+\textbf{(a) [6]} Give pseudocode that selects the smaller child and stops as soon as heap order is restored.\par
+\textbf{(b) [2]} State the worst-case time and auxiliary space for your iterative implementation.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Choose a priority queue}
+{\bfseries\color{ink} Q6. Choose a priority queue}\hfill\textbf{[6 marks]}\par
+For an unsorted linked list, a sorted linked list with minimum at its head, and a binary heap, give the worst-case costs of insert, min, and removeMin. Assume enough heap-array capacity. [3]
+\par
+Then choose an implementation for (a) very many insertions followed by one min query, and (b) frequent interleaved insert/removeMin operations. Justify both choices. [3]
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: In-place heapsort}
+{\bfseries\color{ink} Q7. In-place heapsort}\hfill\textbf{[6 marks]}\par
+The array [9, 7, 8, 1, 3, 2] is already a max-heap. Use it for ascending in-place heapsort.
+\par
+\textbf{(a) [4]} Perform two extraction rounds. After each round show the restored heap prefix and sorted suffix separated by a vertical bar.\par
+\textbf{(b) [2]} Give the overall worst-case time of heapsort, including construction, and its auxiliary space with iterative down-heap.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Heap limitations}
+{\bfseries\color{ink} Q8. Heap limitations}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} A student searches a min-heap for key k by going left if k is smaller than the current key and right otherwise. Explain why this is incorrect.\par
+\textbf{(b) [2]} Give the worst-case cost of searching an ordinary binary min-heap for an arbitrary key, and the height of a nonempty heap with n entries.
+\par
+\vspace{0.45in}\vfill
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 02}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 02 - Stacks, queues, and deques - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 02 - Stacks, queues, and deques}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 60 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: ADT behaviour}
+{\bfseries\color{ink} Q1. ADT behaviour}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} Explain LIFO and FIFO and name the corresponding ADT.\par
+\textbf{(b) [2]} Give deque operations that implement stack push/pop and queue enqueue/dequeue. Use the back for insertion in both cases.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Combined stack and queue trace}
+{\bfseries\color{ink} Q2. Combined stack and queue trace}\hfill\textbf{[6 marks]}\par
+S and Q are initially empty. Show S from bottom to top and Q from front to back after the loop, after the next two lines, and after the final two lines. Also give the value returned by the final dequeue. [2 per checkpoint]
+\par
+\begin{lstlisting}
+for x in [2, 4, 6]:
+    S.push(x); Q.enqueue(x)
+Q.enqueue(S.pop())
+S.push(Q.dequeue())
+Q.enqueue(S.pop())
+r = Q.dequeue()
+\end{lstlisting}
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: Circular queue wraparound}
+{\bfseries\color{ink} Q3. Circular queue wraparound}\hfill\textbf{[8 marks]}\par
+A fixed-capacity queue has N=5, front index f=3, and size=3. Its logical contents are [A, B, C], stored at indices 3, 4, 0. Enqueue uses (f+size) mod N. Removed cells are cleared.
+\par
+Perform enqueue(D), dequeue(), enqueue(E), enqueue(F), enqueue(G). A full queue rejects insertion without changing state.
+\par
+\textbf{(a) [5]} After each operation give f, size, and the logical queue; include the returned value or error.\par
+\textbf{(b) [3]} Give the final physical array at indices 0..4. Explain why f alone cannot distinguish a full queue from an empty one.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Match delimiters safely}
+{\bfseries\color{ink} Q4. Match delimiters safely}\hfill\textbf{[8 marks]}\par
+\textbf{(a) [3]} Trace a delimiter-matching stack on "\{[a+(b*c)]\}". List the stack after each delimiter; ignore other characters.\par
+\textbf{(b) [2]} At which delimiter must "([)]" be rejected, and why?\par
+\textbf{(c) [3]} Write the essential algorithm, including both failure cases at a closing delimiter and the final condition. State worst-case time and auxiliary space for length n.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Evaluate an expression with two stacks}
+{\bfseries\color{ink} Q5. Evaluate an expression with two stacks}\hfill\textbf{[8 marks]}\par
+Evaluate 18 - 4 * 3 + 8 / 2 using a value stack V and operator stack O. Multiplication/division take precedence over addition/subtraction; all are left-associative. Before pushing an operator, apply pending operators of equal or higher precedence.
+\par
+\textbf{(a) [6]} Show V and O immediately after processing the incoming '+' and after processing the final number 2 but before the final drain. Then show each evaluation during the drain.\par
+\textbf{(b) [2]} State the order in which the two operands must be popped when applying subtraction or division, and give the final result.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Circular deque formulas}
+{\bfseries\color{ink} Q6. Circular deque formulas}\hfill\textbf{[6 marks]}\par
+A deque uses capacity N\textgreater{}0, front index f, and size s. All N cells may be used.
+\par
+\textbf{(a) [2]} Give the new front index and storage cell for addFirst(x).\par
+\textbf{(b) [2]} Give the cell removed by removeLast() and the new size; does f change?\par
+\textbf{(c) [2]} Give the full/empty checks and worst-case time for these operations when the array does not resize.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Recent-call window}
+{\bfseries\color{ink} Q7. Recent-call window}\hfill\textbf{[6 marks]}\par
+ping(t) counts calls in the inclusive interval [t-3000, t]; timestamps arrive in strictly increasing order.
+\par
+\textbf{(a) [3]} Give the outputs for times 1, 100, 3001, 3002, 6002.\par
+\textbf{(b) [2]} Write the queue update rule, taking care with the interval boundary.\par
+\textbf{(c) [1]} Across m calls, explain why there are at most m dequeues, although one call can remove many entries.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Repair a linked queue}
+{\bfseries\color{ink} Q8. Repair a linked queue}\hfill\textbf{[4 marks]}\par
+A singly linked queue stores head, tail, and size. A dequeue implementation advances head and decrements size, but never changes tail.
+\par
+\textbf{(a) [2]} Explain the defect when the last element is removed and give the missing update.\par
+\textbf{(b) [2]} Why is inserting at the head and removing at the tail a poor implementation of this queue if only next links are available?
+\par
+\vspace{0.45in}\vfill
+\end{document}

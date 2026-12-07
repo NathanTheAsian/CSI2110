@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.7in,headheight=15pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,listings,fancyhdr,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{soft}{HTML}{F4F6F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true,frame=single,framerule=0.25pt,
+  rulecolor=\color{gray!35},backgroundcolor=\color{soft},
+  xleftmargin=5pt,xrightmargin=5pt,aboveskip=6pt,belowskip=6pt,
+  framesep=5pt,tabsize=4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsf{CSI 2110 / PRACTICE}}
+\fancyhead[R]{\small\textsf{Lecture 08}}
+\fancyfoot[L]{\footnotesize Unofficial practice material based on the supplied lecture slides}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lecture 08 - (2,4) trees - Practice exam},pdfauthor={CSI 2110 practice materials}}
+\begin{document}
+{\Large\bfseries\color{ink} Lecture 08 - (2,4) trees}\par
+{\large Practice exam}\par
+\textbf{50 marks} \quad Suggested time: 65 minutes\par
+Name: \hrulefill \quad Date: \rule{1.0in}{0.4pt}\par
+Attempt closed-book first. Answer every question, show intermediate steps, and justify complexity bounds. Use extra paper where needed. Logs are base 2 unless stated otherwise; array indices start at 0.\par
+{\small\textbf{Conventions.} Use bottom-up repair. Split a four-key node by promoting its third key. External placeholders contain no entries; height counts edges to those placeholders. Omit placeholders in drawings unless asked.}\par
+\medskip\hrule\medskip
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q1: Node size and search ranges}
+{\bfseries\color{ink} Q1. Node size and search ranges}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} How many keys and children does a 4-node have? What depth condition must a (2, 4) tree satisfy?\par
+\textbf{(b) [2]} A node stores [20, 45]. Give the three ranges for keys in its children and indicate which child search(37) takes.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q2: Search and inorder traversal}
+{\bfseries\color{ink} Q2. Search and inorder traversal}\hfill\textbf{[6 marks]}\par
+Root [20, 40] has ordered children [5, 10], [25, 30], [50, 60]. All these children have only external placeholder children.
+\par
+\textbf{(a) [2]} List the visited key-containing nodes when searching for 30 and for 35; state success or failure.\par
+\textbf{(b) [2]} Give the inorder key sequence.\par
+\textbf{(c) [2]} Explain why a search does constant work per visited node and takes O(log n) total time.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q3: An insertion that splits the root}
+{\bfseries\color{ink} Q3. An insertion that splits the root}\hfill\textbf{[8 marks]}\par
+Root [20, 40, 60] has ordered children [5, 10], [25, 30], [45, 50], [65, 70, 80], all with external children. Insert 75, promoting the third key of any four-key node.
+\par
+\textbf{(a) [3]} Show the first overflow and split, including the promoted key.\par
+\textbf{(b) [3]} Show the parent overflow and final tree after all splits.\par
+\textbf{(c) [2]} State the original and final height, including external placeholders.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q4: Deletion by transfer}
+{\bfseries\color{ink} Q4. Deletion by transfer}\hfill\textbf{[8 marks]}\par
+Root [20, 40] has children [5], [25, 30], [50], all with external children. Delete 5. If an adjacent sibling can donate, use transfer rather than fusion.
+\par
+\textbf{(a) [2]} Identify the underflow and the donating sibling.\par
+\textbf{(b) [4]} Show the key moved down from the parent, the key moved up from the sibling, and the final tree.\par
+\textbf{(c) [2]} Explain why directly moving 25 into the empty left child while leaving parent key 20 unchanged would violate search order.
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q5: Deletion by fusion and root contraction}
+{\bfseries\color{ink} Q5. Deletion by fusion and root contraction}\hfill\textbf{[8 marks]}\par
+Root [30] has two children [10] and [50], each with external children. Delete 10.
+\par
+\textbf{(a) [4]} Show the underflow, fusion, and root contraction.\par
+\textbf{(b) [2]} State the new root and new height under the external-placeholder convention.\par
+\textbf{(c) [2]} More generally, why can fusion propagate upward while a transfer finishes the underflow repair locally?
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q6: Delete an internal entry}
+{\bfseries\color{ink} Q6. Delete an internal entry}\hfill\textbf{[6 marks]}\par
+Root [20, 40] has children [5, 10], [25, 30], [50, 60]. Delete 20 using its inorder successor.
+\par
+\textbf{(a) [4]} Identify the successor, show the replacement and physical deletion, and give the final tree.\par
+\textbf{(b) [2]} Is further repair necessary? Explain using node size rather than only saying the tree "looks balanced".
+\par
+\vspace{0.45in}\vfill
+\newpage
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q7: Height bounds}
+{\bfseries\color{ink} Q7. Height bounds}\hfill\textbf{[6 marks]}\par
+Let n count stored keys and h count edges from the root to external placeholders.
+\par
+\textbf{(a) [2]} Give the minimum and maximum n for height h=3.\par
+\textbf{(b) [2]} Derive the general bounds \(2^{h}\)-1 \(\le\) n \(\le\) \(4^{h}\)-1 by counting keys at each level.\par
+\textbf{(c) [2]} Use those inequalities to bound h in terms of n and conclude a tight asymptotic height bound.
+\par
+\vspace{0.45in}\vfill
+\Needspace{6\baselineskip}
+\phantomsection\addcontentsline{toc}{subsection}{Q8: Update complexity}
+{\bfseries\color{ink} Q8. Update complexity}\hfill\textbf{[4 marks]}\par
+\textbf{(a) [2]} In the worst case, how many nodes can split during one insertion? Why is each individual split constant work?\par
+\textbf{(b) [2]} Give worst-case search, insertion, and deletion time bounds. Does constant work for one transfer or split imply a constant-time whole update?
+\par
+\vspace{0.45in}\vfill
+\end{document}
